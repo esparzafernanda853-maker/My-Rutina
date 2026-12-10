@@ -1,0 +1,3644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Rutina Diaria — Planificador Interactivo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream-50: #FFFDF9;
+      --cream-100: #FDF8F2;
+      --cream-200: #F7EFE4;
+      --cream-300: #EDE0CF;
+      --cocoa-400: #A68D7C;
+      --cocoa-500: #856C5C;
+      --cocoa-600: #695346;
+      --cocoa-700: #4F3D33;
+      --cocoa-800: #3B2D25;
+      --amber-50: #FFFBEB;
+      --amber-100: #FEF3C7;
+      --amber-200: #FDE68A;
+      --amber-300: #FCD34D;
+      --amber-400: #FBBF24;
+      --amber-500: #F59E0B;
+      --amber-600: #D97706;
+      --amber-700: #B45309;
+      --amber-800: #92400E;
+      --amber-900: #78350F;
+      --amber-950: #451A03;
+      --emerald-50: #ECFDF5;
+      --emerald-100: #D1FAE5;
+      --emerald-200: #A7F3D0;
+      --emerald-300: #6EE7B7;
+      --emerald-400: #34D399;
+      --emerald-500: #10B981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-800: #065F46;
+      --emerald-900: #064E3B;
+      --emerald-950: #022C22;
+      --sky-50: #F0F9FF;
+      --sky-100: #E0F2FE;
+      --sky-200: #BAE6FD;
+      --sky-300: #7DD3FC;
+      --sky-400: #38BDF8;
+      --sky-600: #0284C7;
+      --sky-800: #075985;
+      --sky-900: #0C4A6E;
+      --sky-950: #082F49;
+      --purple-50: #FAF5FF;
+      --purple-100: #F3E8FF;
+      --purple-200: #E9D5FF;
+      --purple-300: #D8B4FE;
+      --purple-400: #C084FC;
+      --purple-800: #6B21A8;
+      --purple-900: #581C87;
+      --rose-50: #FFF1F2;
+      --rose-100: #FFE4E6;
+      --rose-200: #FECDD3;
+      --rose-300: #FDA4AF;
+      --rose-400: #FB7185;
+      --rose-600: #E11D48;
+      --rose-700: #BE123C;
+      --rose-800: #9F1239;
+      --rose-950: #4C0519;
+      --orange-50: #FFF7ED;
+      --orange-100: #FFEDD5;
+      --orange-200: #FED7AA;
+      --orange-300: #FDBA74;
+      --orange-400: #FB923C;
+      --orange-800: #9A3412;
+      --orange-900: #7C2D12;
+      --teal-50: #F0FDFA;
+      --teal-100: #CCFBF1;
+      --teal-200: #99F6E4;
+      --teal-300: #5EEAD4;
+      --teal-400: #2DD4BF;
+      --teal-800: #115E59;
+      --teal-900: #134E4A;
+      --indigo-50: #EEF2FF;
+      --indigo-100: #E0E7FF;
+      --indigo-200: #C7D2FE;
+      --indigo-300: #A5B4FC;
+      --indigo-400: #818CF8;
+      --indigo-800: #3730A3;
+      --indigo-900: #312E81;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--cream-100);
+      background-image: radial-gradient(#E5D5C3 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--cocoa-700);
+      -webkit-tap-highlight-color: transparent;
+      font-family: ui-rounded, "Nunito", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .font-display {
+      font-family: ui-rounded, "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: -0.01em;
+    }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Utilidades de layout y visibilidad */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .underline { text-decoration: underline; }
+    .line-through { text-decoration: line-through; }
+    .select-none { user-select: none; }
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-grab { cursor: grab; }
+    .touch-none { touch-action: none; }
+
+    /* Posicionamiento y Z-Index */
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { inset: 0; }
+    .inset-x-0 { left: 0; right: 0; }
+    .inset-y-0 { top: 0; bottom: 0; }
+    .top-0 { top: 0; }
+    .top-1\.5 { top: 0.375rem; }
+    .top-4 { top: 1rem; }
+    .top-1\/2 { top: 50%; }
+    .right-4 { right: 1rem; }
+    .right-1\/4 { right: 25%; }
+    .left-0 { left: 0; }
+    .left-3\.5 { left: 0.875rem; }
+    .-top-14 { top: -3.5rem; }
+    .-top-16 { top: -4rem; }
+    .-right-14 { right: -3.5rem; }
+    .-right-16 { right: -4rem; }
+    .-bottom-14 { bottom: -3.5rem; }
+    .-bottom-20 { bottom: -5rem; }
+    .-left-14 { left: -3.5rem; }
+    .-left-16 { left: -4rem; }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+    .z-10 { z-index: 10; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+
+    /* Dimensiones y espaciado */
+    .min-h-screen { min-height: 100vh; }
+    .w-full { width: 100%; }
+    .w-\[calc\(100\%-2rem\)\] { width: calc(100% - 2rem); }
+    .w-2 { width: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-3 { width: 0.75rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .w-7 { width: 1.75rem; }
+    .w-8 { width: 2rem; }
+    .w-10 { width: 2.5rem; }
+    .w-12 { width: 3rem; }
+    .w-14 { width: 3.5rem; }
+    .w-16 { width: 4rem; }
+    .w-20 { width: 5rem; }
+    .w-40 { width: 10rem; }
+    .w-44 { width: 11rem; }
+    .w-56 { width: 14rem; }
+    .w-64 { width: 16rem; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[4\.4rem\] { min-width: 4.4rem; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-5xl { max-width: 64rem; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-7 { height: 1.75rem; }
+    .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-10 { height: 2.5rem; }
+    .h-12 { height: 3rem; }
+    .h-14 { height: 3.5rem; }
+    .h-16 { height: 4rem; }
+    .h-20 { height: 5rem; }
+    .h-40 { height: 10rem; }
+    .h-44 { height: 11rem; }
+    .h-56 { height: 14rem; }
+    .h-64 { height: 16rem; }
+    .h-full { height: 100%; }
+
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+    .my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+    .ml-auto { margin-left: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-8 { margin-bottom: 2rem; }
+
+    .p-0 { padding: 0; }
+    .p-0\.5 { padding: 0.125rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .px-8 { padding-left: 2rem; padding-right: 2rem; }
+    .py-0\.2 { padding-top: 0.1rem; padding-bottom: 0.1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pt-5 { padding-top: 1.25rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-24 { padding-bottom: 6rem; }
+    .pl-10 { padding-left: 2.5rem; }
+    .pl-12 { padding-left: 3rem; }
+    .pr-4 { padding-right: 1rem; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+
+    /* Tipografía */
+    .text-\[10px\] { font-size: 0.625rem; }
+    .text-\[11px\] { font-size: 0.6875rem; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-3xl { font-size: 1.875rem; }
+    .text-4xl { font-size: 2.25rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .opacity-50 { opacity: 0.5; }
+    .opacity-60 { opacity: 0.6; }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-85 { opacity: 0.85; }
+
+    /* Bordes y radios */
+    .border { border-width: 1px; border-style: solid; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-dashed { border-style: dashed; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-\[2rem\] { border-radius: 2rem; }
+    .rounded-\[2\.25rem\] { border-radius: 2.25rem; }
+    .rounded-t-\[2rem\] { border-top-left-radius: 2rem; border-top-right-radius: 2rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Colores de fondo, texto y borde */
+    .bg-white { background-color: #ffffff; }
+    .bg-white\/10 { background-color: rgba(255,255,255,0.1); }
+    .bg-white\/80 { background-color: rgba(255,255,255,0.8); }
+    .bg-white\/85 { background-color: rgba(255,255,255,0.85); }
+    .bg-white\/90 { background-color: rgba(255,255,255,0.9); }
+    .bg-cream-50 { background-color: var(--cream-50); }
+    .bg-cream-50\/95 { background-color: rgba(255, 253, 249, 0.95); }
+    .bg-cream-100 { background-color: var(--cream-100); }
+    .bg-cream-100\/90 { background-color: rgba(253, 248, 242, 0.9); }
+    .bg-cream-200 { background-color: var(--cream-200); }
+    .bg-cocoa-700 { background-color: var(--cocoa-700); }
+    .bg-cocoa-800 { background-color: var(--cocoa-800); }
+    .bg-cocoa-800\/40 { background-color: rgba(59, 45, 37, 0.4); }
+    .bg-cocoa-800\/75 { background-color: rgba(59, 45, 37, 0.75); }
+
+    .bg-amber-50 { background-color: var(--amber-50); }
+    .bg-amber-50\/80 { background-color: rgba(255, 251, 235, 0.8); }
+    .bg-amber-50\/95 { background-color: rgba(255, 251, 235, 0.95); }
+    .bg-amber-100 { background-color: var(--amber-100); }
+    .bg-amber-100\/70 { background-color: rgba(254, 243, 199, 0.7); }
+    .bg-amber-100\/90 { background-color: rgba(254, 243, 199, 0.9); }
+    .bg-amber-100\/95 { background-color: rgba(254, 243, 199, 0.95); }
+    .bg-amber-200 { background-color: var(--amber-200); }
+    .bg-amber-200\/80 { background-color: rgba(253, 230, 138, 0.8); }
+    .bg-amber-200\/90 { background-color: rgba(253, 230, 138, 0.9); }
+    .bg-amber-300 { background-color: var(--amber-300); }
+    .bg-amber-400 { background-color: var(--amber-400); }
+    .bg-amber-400\/20 { background-color: rgba(251, 191, 36, 0.2); }
+
+    .bg-emerald-50 { background-color: var(--emerald-50); }
+    .bg-emerald-50\/95 { background-color: rgba(236, 253, 245, 0.95); }
+    .bg-emerald-100 { background-color: var(--emerald-100); }
+    .bg-emerald-100\/60 { background-color: rgba(209, 250, 229, 0.6); }
+    .bg-emerald-100\/95 { background-color: rgba(209, 250, 229, 0.95); }
+    .bg-emerald-200\/80 { background-color: rgba(167, 243, 208, 0.8); }
+    .bg-emerald-400 { background-color: var(--emerald-400); }
+    .bg-emerald-500 { background-color: var(--emerald-500); }
+    .bg-emerald-600 { background-color: var(--emerald-600); }
+
+    .bg-sky-50 { background-color: var(--sky-50); }
+    .bg-sky-50\/95 { background-color: rgba(240, 249, 255, 0.95); }
+    .bg-sky-100 { background-color: var(--sky-100); }
+    .bg-sky-100\/95 { background-color: rgba(224, 242, 254, 0.95); }
+    .bg-sky-200\/80 { background-color: rgba(186, 230, 253, 0.8); }
+    .bg-sky-400 { background-color: var(--sky-400); }
+
+    .bg-purple-50\/95 { background-color: rgba(250, 245, 255, 0.95); }
+    .bg-purple-100\/50 { background-color: rgba(243, 232, 255, 0.5); }
+    .bg-purple-100\/95 { background-color: rgba(243, 232, 255, 0.95); }
+    .bg-purple-100 { background-color: var(--purple-100); }
+    .bg-purple-200\/80 { background-color: rgba(233, 213, 255, 0.8); }
+    .bg-purple-400 { background-color: var(--purple-400); }
+
+    .bg-rose-50 { background-color: var(--rose-50); }
+    .bg-rose-50\/95 { background-color: rgba(255, 241, 242, 0.95); }
+    .bg-rose-100 { background-color: var(--rose-100); }
+    .bg-rose-100\/95 { background-color: rgba(255, 228, 230, 0.95); }
+    .bg-rose-200\/80 { background-color: rgba(254, 205, 211, 0.8); }
+    .bg-rose-400 { background-color: var(--rose-400); }
+    .bg-rose-600 { background-color: var(--rose-600); }
+
+    .bg-orange-50\/95 { background-color: rgba(255, 247, 237, 0.95); }
+    .bg-orange-100 { background-color: var(--orange-100); }
+    .bg-orange-100\/95 { background-color: rgba(255, 237, 213, 0.95); }
+    .bg-orange-200\/80 { background-color: rgba(254, 215, 170, 0.8); }
+    .bg-orange-400 { background-color: var(--orange-400); }
+
+    .bg-teal-50\/95 { background-color: rgba(240, 253, 250, 0.95); }
+    .bg-teal-100 { background-color: var(--teal-100); }
+    .bg-teal-100\/95 { background-color: rgba(204, 251, 241, 0.95); }
+    .bg-teal-200\/80 { background-color: rgba(153, 246, 228, 0.8); }
+    .bg-teal-400 { background-color: var(--teal-400); }
+
+    .bg-indigo-50\/95 { background-color: rgba(238, 242, 255, 0.95); }
+    .bg-indigo-100 { background-color: var(--indigo-100); }
+    .bg-indigo-100\/95 { background-color: rgba(224, 231, 255, 0.95); }
+    .bg-indigo-200\/80 { background-color: rgba(199, 210, 254, 0.8); }
+    .bg-indigo-400 { background-color: var(--indigo-400); }
+
+    .bg-gradient-to-r { background-image: linear-gradient(to right, var(--amber-200), var(--orange-200), var(--rose-200)); }
+    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--amber-50), var(--orange-50)); }
+    #progress-bar { background-image: linear-gradient(to right, var(--amber-300), var(--orange-300), var(--emerald-400)); }
+
+    .text-white { color: #ffffff; }
+    .text-transparent { color: transparent; }
+    .text-cream-50 { color: var(--cream-50); }
+    .text-cocoa-400 { color: var(--cocoa-400); }
+    .text-cocoa-500 { color: var(--cocoa-500); }
+    .text-cocoa-600 { color: var(--cocoa-600); }
+    .text-cocoa-700 { color: var(--cocoa-700); }
+    .text-cocoa-800 { color: var(--cocoa-800); }
+    .text-amber-200 { color: var(--amber-200); }
+    .text-amber-300 { color: var(--amber-300); }
+    .text-amber-600 { color: var(--amber-600); }
+    .text-amber-700 { color: var(--amber-700); }
+    .text-amber-800 { color: var(--amber-800); }
+    .text-amber-900 { color: var(--amber-900); }
+    .text-amber-950 { color: var(--amber-950); }
+    .text-emerald-600 { color: var(--emerald-600); }
+    .text-emerald-700 { color: var(--emerald-700); }
+    .text-emerald-800 { color: var(--emerald-800); }
+    .text-emerald-900 { color: var(--emerald-900); }
+    .text-emerald-950 { color: var(--emerald-950); }
+    .text-sky-600 { color: var(--sky-600); }
+    .text-sky-800 { color: var(--sky-800); }
+    .text-sky-900 { color: var(--sky-900); }
+    .text-sky-950 { color: var(--sky-950); }
+    .text-purple-800 { color: var(--purple-800); }
+    .text-purple-900 { color: var(--purple-900); }
+    .text-rose-600 { color: var(--rose-600); }
+    .text-rose-700 { color: var(--rose-700); }
+    .text-rose-800 { color: var(--rose-800); }
+    .text-rose-950 { color: var(--rose-950); }
+    .text-orange-800 { color: var(--orange-800); }
+    .text-orange-900 { color: var(--orange-900); }
+    .text-teal-800 { color: var(--teal-800); }
+    .text-teal-900 { color: var(--teal-900); }
+    .text-indigo-800 { color: var(--indigo-800); }
+    .text-indigo-900 { color: var(--indigo-900); }
+
+    .border-cream-200 { border-color: var(--cream-200); }
+    .border-cream-300 { border-color: var(--cream-300); }
+    .border-cocoa-700 { border-color: var(--cocoa-700); }
+    .border-cocoa-400\/50 { border-color: rgba(166, 141, 124, 0.5); }
+    .border-cocoa-400\/60 { border-color: rgba(166, 141, 124, 0.6); }
+    .border-amber-200 { border-color: var(--amber-200); }
+    .border-amber-200\/80 { border-color: rgba(253, 230, 138, 0.8); }
+    .border-amber-300 { border-color: var(--amber-300); }
+    .border-amber-300\/40 { border-color: rgba(252, 211, 77, 0.4); }
+    .border-amber-400 { border-color: var(--amber-400); }
+    .border-emerald-300 { border-color: var(--emerald-300); }
+    .border-emerald-500 { border-color: var(--emerald-500); }
+    .border-sky-300 { border-color: var(--sky-300); }
+    .border-purple-300 { border-color: var(--purple-300); }
+    .border-rose-200 { border-color: var(--rose-200); }
+    .border-rose-300 { border-color: var(--rose-300); }
+    .border-orange-300 { border-color: var(--orange-300); }
+    .border-teal-300 { border-color: var(--teal-300); }
+    .border-indigo-300 { border-color: var(--indigo-300); }
+
+    /* Sombras, desenfoques y transiciones */
+    .shadow-2xs { box-shadow: 0 1px 2px rgba(133, 108, 92, 0.05); }
+    .shadow-xs { box-shadow: 0 1px 3px rgba(133, 108, 92, 0.08); }
+    .shadow-sm { box-shadow: 0 2px 6px rgba(133, 108, 92, 0.1); }
+    .shadow-lg { box-shadow: 0 10px 25px -5px rgba(59, 45, 37, 0.2); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(59, 45, 37, 0.35); }
+    .shadow-inner { box-shadow: inset 0 2px 6px rgba(133, 108, 92, 0.14); }
+    .shadow-soft { box-shadow: 0 10px 30px -10px rgba(133, 108, 92, 0.14); }
+    .shadow-card { box-shadow: 0 4px 20px -4px rgba(133, 108, 92, 0.1); }
+    .shadow-float { box-shadow: 0 16px 36px -8px rgba(133, 108, 92, 0.22); }
+    .ring-2 { box-shadow: 0 0 0 2px var(--amber-300); }
+    .blur-2xl { filter: blur(40px); }
+    .backdrop-blur-xs { backdrop-filter: blur(4px); }
+    .backdrop-blur-sm { backdrop-filter: blur(6px); }
+    .backdrop-blur-md { backdrop-filter: blur(12px); }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .transition, .transition-all { transition: all 0.18s ease; }
+
+    /* Estados hover y focus */
+    button:hover { filter: brightness(0.97); }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--amber-400);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .dragging-card {
+      opacity: 0.55;
+      transform: scale(0.98);
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .alarm-pulse {
+      animation: pulseRing 1.2s ease-in-out infinite;
+    }
+
+    /* Responsive sm (>= 640px) y lg (>= 1024px) */
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:w-auto { width: auto; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:p-10 { padding: 2.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .sm\:rounded-\[2rem\] { border-radius: 2rem; }
+      .sm\:text-sm { font-size: 0.875rem; }
+      .sm\:text-base { font-size: 1rem; }
+      .sm\:text-lg { font-size: 1.125rem; }
+      .sm\:text-xl { font-size: 1.25rem; }
+      .sm\:text-3xl { font-size: 1.875rem; }
+      .sm\:text-5xl { font-size: 3rem; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- CONTENEDOR DE TOASTS / ALERTAS VISUALES EN APP -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- BARRA DE TEMPORIZADOR ACTIVO EN SU PROPIO ESPACIO (NO TAPA NINGÚN ELEMENTO) -->
+  <div id="floating-timer-bar" class="hidden w-full bg-cocoa-800 text-cream-50 border-b border-amber-300/40 shadow-sm px-4 py-2.5 animate-fade-up">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <button type="button" onclick="openActiveFloatingTimerDetail()" class="flex items-center gap-2.5 min-w-0 text-left cursor-pointer" style="background:transparent;border:none;">
+        <span class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
+          <i data-lucide="timer" class="w-4 h-4"></i>
+        </span>
+        <div class="min-w-0">
+          <p id="floating-timer-title" class="text-xs sm:text-sm font-extrabold text-white truncate">Actividad en curso</p>
+          <p id="floating-timer-substep" class="text-[11px] text-amber-200 truncate">Sub-paso activo</p>
+        </div>
+      </button>
+      <div class="flex items-center gap-2 shrink-0 ml-auto">
+        <span id="floating-timer-clock" class="font-display font-extrabold text-base sm:text-lg text-amber-300 tabular-nums px-2.5 py-1 rounded-xl bg-white/10">00:00</span>
+        <button type="button" id="floating-timer-toggle-btn" onclick="toggleActiveFloatingTimer()" class="px-3 py-1.5 rounded-xl bg-amber-300 text-cocoa-800 text-xs font-extrabold transition cursor-pointer" style="border:none;">
+          Pausar
+        </button>
+        <button type="button" onclick="cancelActiveFloatingTimer()" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold transition cursor-pointer" style="border:none;">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANNER ACTIVO DE NOTIFICACIÓN SIMPLE -->
+  <div id="alarm-banner" class="hidden fixed inset-x-0 top-0 z-50 bg-gradient-to-r border-b border-amber-300 shadow-lg px-4 py-3 animate-fade-up">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-white/80 flex items-center justify-center text-amber-600 shadow-sm shrink-0">
+          <i data-lucide="bell-ring" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <p id="alarm-banner-title" class="font-display font-extrabold text-cocoa-800 text-sm sm:text-base">¡Es hora de tu actividad!</p>
+          <p id="alarm-banner-sub" class="text-xs sm:text-sm text-cocoa-600">Detalles del bloque</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 ml-auto">
+        <button id="alarm-banner-open" type="button" class="px-3.5 py-2 rounded-xl bg-cocoa-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer" style="border:none;">
+          Ver desglose
+        </button>
+        <button type="button" onclick="dismissAlarmBanner()" class="px-3 py-2 rounded-xl bg-white/80 text-cocoa-700 text-xs sm:text-sm font-semibold transition cursor-pointer" style="border:none;">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE ALARMA SONORA CON BOTÓN DESLIZANTE DE IZQUIERDA A DERECHA -->
+  <div id="slide-alarm-modal" class="hidden fixed inset-0 z-50 bg-cocoa-800/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-cream-50 w-full max-w-md rounded-[2.25rem] border-2 border-amber-300 shadow-2xl p-6 sm:p-8 text-center animate-fade-up">
+      <div class="w-20 h-20 rounded-3xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4 shadow-soft alarm-pulse">
+        <i data-lucide="alarm-clock" class="w-10 h-10"></i>
+      </div>
+      <span class="inline-block px-3 py-1 rounded-full bg-amber-200/80 text-amber-900 text-xs font-extrabold uppercase tracking-wider mb-2">
+        Alarma de Rutina
+      </span>
+      <h2 id="slide-alarm-title" class="font-display font-extrabold text-2xl text-cocoa-800 mb-1">Actividad</h2>
+      <p id="slide-alarm-sub" class="text-sm text-cocoa-600 mb-6">Es momento de comenzar este bloque.</p>
+
+      <div id="slide-track" dir="ltr" class="relative w-full h-16 rounded-full bg-cream-200 border-2 border-cream-300 flex items-center select-none overflow-hidden shadow-inner touch-none">
+        <div id="slide-fill" class="absolute inset-y-0 left-0 bg-emerald-200/80 rounded-full pointer-events-none" style="width: 0px;"></div>
+        <span id="slide-label" class="w-full text-center text-xs sm:text-sm font-extrabold text-cocoa-600 pointer-events-none pl-12 pr-4">
+          Desliza a la derecha →
+        </span>
+        <div id="slide-thumb" style="left: 6px; transform: translateX(0px);" class="absolute top-1.5 z-10 w-12 h-12 rounded-full bg-cocoa-700 text-white flex items-center justify-center shadow-lg cursor-grab touch-none">
+          <i data-lucide="chevrons-right" class="w-6 h-6 pointer-events-none"></i>
+        </div>
+      </div>
+
+      <button id="slide-alarm-open-btn" type="button" class="mt-4 text-xs font-bold text-cocoa-500 underline cursor-pointer" style="background:transparent;border:none;">
+        Apagar y abrir desglose del bloque
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 0: PANTALLA DE BIENVENIDA POR NOMBRE                            -->
+  <!-- ===================================================================== -->
+  <section id="view-auth" class="min-h-screen flex items-center justify-center py-8 px-4 sm:px-6 animate-fade-up">
+    <div class="bg-cream-50/95 backdrop-blur-md w-full max-w-md rounded-[2.25rem] border-2 border-cream-300 shadow-float p-6 sm:p-8 relative overflow-hidden">
+      <div class="absolute -top-14 -right-14 w-44 h-44 rounded-full bg-amber-100/70 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-14 -left-14 w-44 h-44 rounded-full bg-emerald-100/60 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 text-center mb-6">
+        <div class="w-16 h-16 rounded-3xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-3 shadow-card">
+          <i data-lucide="sparkles" class="w-8 h-8"></i>
+        </div>
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold uppercase tracking-wider mb-2">
+          Planificador Personal
+        </span>
+        <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-cocoa-800">MI RUTINA DIARIA</h1>
+        <p class="text-xs sm:text-sm text-cocoa-600 mt-1.5 leading-relaxed">
+          Escribe <strong>tu nombre</strong> para personalizar tu espacio, tus saludos y tus recordatorios diarios.
+        </p>
+      </div>
+
+      <form id="initial-name-form" onsubmit="handleInitialNameSubmit(event)" class="relative z-10 space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold text-cocoa-700 mb-1.5">¿Cómo te llamas?</label>
+          <div class="relative">
+            <span class="text-cocoa-400 absolute left-3.5 top-1/2 -translate-y-1/2 inline-flex">
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </span>
+            <input id="initial-user-name" type="text" required maxlength="36" placeholder="Ej. Sofía, Carlos, Ana..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border-2 border-cream-300 text-sm font-bold text-cocoa-800" />
+          </div>
+        </div>
+
+        <p id="initial-auth-error" class="hidden text-xs font-bold text-rose-700 bg-rose-100 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+        <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-cocoa-700 text-white font-display font-extrabold text-base shadow-float transition flex items-center justify-center gap-2 cursor-pointer" style="border:none;">
+          <i data-lucide="arrow-right-circle" class="w-5 h-5 text-amber-200"></i>
+          <span>Entrar a Mi Rutina</span>
+        </button>
+      </form>
+
+      <div class="relative z-10 mt-5 pt-4 border-t border-cream-200 text-center">
+        <p class="text-[11px] text-cocoa-500">
+          Funciona 100% sin conexión a internet. Tus rutinas se guardan automáticamente en este dispositivo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 1: PORTADA VISUAL PRINCIPAL                                     -->
+  <!-- ===================================================================== -->
+  <section id="view-cover" class="hidden min-h-screen flex flex-col justify-between py-6 px-4 sm:px-8 max-w-5xl mx-auto animate-fade-up">
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="flex items-center gap-2.5 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full border border-cream-300 shadow-card">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span id="cover-user-greeting" class="text-xs sm:text-sm font-semibold text-cocoa-600">¡Hola!</span>
+      </div>
+      <button type="button" onclick="openChangeNameModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/90 border border-cream-300 text-cocoa-700 text-xs font-bold transition shadow-2xs cursor-pointer">
+        <i data-lucide="user-pen" class="w-3.5 h-3.5 text-amber-600"></i>
+        <span>Cambiar nombre</span>
+      </button>
+    </header>
+
+    <main class="my-auto">
+      <div class="bg-cream-50/95 backdrop-blur-md rounded-[2rem] border-2 border-cream-300 shadow-soft p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-amber-100/70 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-16 w-64 h-64 rounded-full bg-emerald-100/60 blur-2xl pointer-events-none"></div>
+        <div class="absolute top-1/2 right-1/4 w-40 h-40 rounded-full bg-purple-100/50 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 text-center max-w-2xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/90 text-amber-800 text-xs font-extrabold tracking-wider uppercase mb-4 border border-amber-200/80">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Calendario Diario y Organización</span>
+          </div>
+
+          <h1 id="cover-main-title" class="font-display font-extrabold text-3xl sm:text-5xl text-cocoa-800 tracking-tight leading-tight mb-3">
+            MI RUTINA DIARIA
+          </h1>
+
+          <p id="cover-main-subtitle" class="text-cocoa-600 text-base sm:text-lg font-medium mb-8 leading-relaxed">
+            Organizado en bloques suaves, flexibles y a tu ritmo.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
+            <button type="button" onclick="switchView('agenda')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-cocoa-700 text-white font-display font-bold text-base sm:text-lg shadow-float transition cursor-pointer" style="border:none;">
+              <i data-lucide="calendar-check-2" class="w-5 h-5 text-amber-200"></i>
+              <span>Entrar a la Agenda Interactiva</span>
+            </button>
+          </div>
+
+          <div class="bg-white/85 rounded-3xl border border-cream-300 p-4 sm:p-5 text-left shadow-card">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-cocoa-500 flex items-center gap-1.5">
+                <i data-lucide="palette" class="w-3.5 h-3.5"></i> Significado de cada categoría y color
+              </span>
+              <span class="text-[11px] font-semibold text-cocoa-400">Toca para ver detalles</span>
+            </div>
+            <div id="cover-color-guide" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 items-start"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="text-center text-xs text-cocoa-400 mt-6">
+      Tus bloques, sub-pasos, temporizadores y avisos funcionan 100% offline en tu dispositivo.
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 2: AGENDA INTERACTIVA Y PLANIFICADOR                            -->
+  <!-- ===================================================================== -->
+  <section id="view-agenda" class="hidden min-h-screen pb-24">
+    <header class="sticky top-0 z-30 bg-cream-100/90 backdrop-blur-md border-b border-cream-300 px-4 py-3">
+      <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="switchView('cover')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-cream-300 text-cocoa-700 text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer" title="Volver a la portada">
+            <i data-lucide="home" class="w-4 h-4 text-amber-600"></i>
+            <span class="hidden sm:inline">Portada</span>
+          </button>
+          <div>
+            <h1 id="agenda-header-title" class="font-display font-extrabold text-lg sm:text-xl text-cocoa-800 leading-none">Mi Rutina Diaria</h1>
+            <p id="header-clock" class="text-xs text-cocoa-500 font-medium mt-0.5">Cargando hora...</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- ÚNICO BOTÓN PARA ACTIVAR / DESACTIVAR NOTIS -->
+          <button id="header-perm-btn" type="button" onclick="toggleNotificationPermissionState()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer" title="Activar o desactivar notificaciones">
+            <span id="header-perm-icon-wrap" class="inline-flex items-center justify-center">
+              <i data-lucide="bell-off" class="w-4 h-4 text-amber-700"></i>
+            </span>
+            <span id="header-perm-text">Activar Notis</span>
+          </button>
+
+          <!-- BOTÓN DE CALENDARIO EN TIEMPO REAL -->
+          <button type="button" onclick="openRealCalendarModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-cream-300 text-cocoa-700 text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer" title="Ver calendario en tiempo real">
+            <i data-lucide="calendar-days" class="w-4 h-4 text-sky-600"></i>
+            <span id="header-calendar-date-label">Calendario</span>
+          </button>
+
+          <!-- BOTÓN DE AVISOS -->
+          <button type="button" onclick="openNotificationsModal()" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-cream-300 text-cocoa-700 text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer">
+            <i data-lucide="bell" class="w-4 h-4 text-amber-600"></i>
+            <span>Avisos</span>
+            <span id="active-alerts-badge" class="px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-amber-200 text-amber-900">0</span>
+          </button>
+
+          <!-- BOTÓN DE NOMBRE DE USUARIO -->
+          <button type="button" onclick="openChangeNameModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-cream-300 text-cocoa-700 text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer" title="Cambiar tu nombre">
+            <i data-lucide="user" class="w-4 h-4 text-emerald-600"></i>
+            <span id="header-user-name-pill" class="hidden sm:inline">Usuario</span>
+          </button>
+
+          <button id="btn-new-block-header" type="button" onclick="openNewBlockModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cocoa-700 text-white text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer" style="border:none;">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Nuevo Bloque</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
+      <!-- BARRA DE SECCIONES -->
+      <div class="bg-white/90 rounded-3xl border border-cream-300 p-3.5 shadow-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 px-1">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-cocoa-500 flex items-center gap-1.5">
+            <i data-lucide="folder-heart" class="w-3.5 h-3.5 text-amber-600"></i>
+            <span>Mis Rutinas y Secciones</span>
+          </span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="openTransferModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-extrabold transition cursor-pointer" style="border:none;" title="Exportar o importar rutina entre dispositivos">
+              <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
+              <span>Exportar / Importar</span>
+            </button>
+            <button type="button" onclick="openSectionModal('create')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold transition cursor-pointer" style="border:none;">
+              <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+              <span>Nueva rutina</span>
+            </button>
+            <button type="button" id="btn-edit-section" onclick="openSectionModal('edit')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-cream-100 text-cocoa-700 text-xs font-bold border border-cream-300 transition cursor-pointer" title="Editar o eliminar rutina">
+              <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Gestionar</span>
+            </button>
+          </div>
+        </div>
+        <div id="sections-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- SELECTOR DE DÍAS + PROGRESO -->
+      <div class="bg-white/90 rounded-3xl border border-cream-300 p-4 sm:p-5 shadow-card space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div id="day-selector" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 w-full"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-cream-200">
+          <div class="flex-1">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-cocoa-700 mb-1.5">
+              <span>Progreso de <span id="selected-day-label" class="text-amber-700">Lunes</span></span>
+              <span id="progress-text">0% (0 de 0 bloques)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-cream-200 overflow-hidden p-0.5">
+              <div id="progress-bar" class="h-full rounded-full transition" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button id="btn-reset-day" type="button" onclick="openResetConfirmModal()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-cream-100 text-cocoa-700 border border-cream-300 text-xs font-bold transition shrink-0 cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reiniciar checkmarks del día</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between px-1">
+        <p id="agenda-helper-text" class="text-xs sm:text-sm font-semibold text-cocoa-500">
+          Toca cualquier actividad para abrir su <strong class="text-cocoa-700">desglose de sub-pasos</strong> y temporizador.
+        </p>
+        <span class="text-xs font-bold text-emerald-700 flex items-center gap-1 shrink-0">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+          <span>100% Offline</span>
+        </span>
+      </div>
+
+      <div id="blocks-list" class="space-y-3"></div>
+
+      <div id="empty-blocks-state" class="hidden text-center py-12 px-4 bg-white/80 rounded-3xl border-2 border-dashed border-cream-300">
+        <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="calendar-plus" class="w-7 h-7"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg text-cocoa-800 mb-1">No hay actividades en este día</h3>
+        <p class="text-sm text-cocoa-500 mb-4">Agrega uno o varios bloques de rutina para comenzar a organizar tu día.</p>
+        <button type="button" onclick="openNewBlockModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-cocoa-700 text-white text-sm font-bold transition cursor-pointer" style="border:none;">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Agregar bloques</span>
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 0: CAMBIAR NOMBRE DE USUARIO                                    -->
+  <!-- ===================================================================== -->
+  <div id="name-modal" class="hidden fixed inset-0 z-50 bg-cocoa-800/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-cream-50 w-full max-w-md rounded-t-[2rem] sm:rounded-[2rem] border border-cream-300 shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 bg-white border-b border-cream-300 flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-lg text-cocoa-800">Personalizar tu Nombre</h3>
+        <button type="button" onclick="closeChangeNameModal()" class="p-2 rounded-xl bg-cream-100 text-cocoa-600 cursor-pointer" style="border:none;">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="saveUpdatedUserName(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold text-cocoa-700 mb-1.5">Tu nombre</label>
+          <input id="edit-user-name-input" type="text" required maxlength="36" placeholder="Escribe tu nombre..." class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-cream-300 text-sm font-bold text-cocoa-800" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeChangeNameModal()" class="px-4 py-2.5 rounded-xl bg-cream-200 text-cocoa-700 text-xs font-bold cursor-pointer" style="border:none;">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-cocoa-700 text-white text-xs font-extrabold shadow-sm cursor-pointer" style="border:none;">Guardar nombre</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CREAR / EDITAR RUTINA O SECCIÓN                              -->
+  <!-- ===================================================================== -->
+  <div id="section-modal" class="hidden fixed inset-0 z-50 bg-cocoa-800/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-cream-50 w-full max-w-md rounded-t-[2rem] sm:rounded-[2rem] border border-cream-300 shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 bg-white border-b border-cream-300 flex items-center justify-between">
+        <h3 id="section-modal-title" class="font-display font-extrabold text-lg text-cocoa-800">Nueva Rutina</h3>
+        <button type="button" onclick="closeSectionModal()" class="p-2 rounded-xl bg-cream-100 text-cocoa-600 cursor-pointer" style="border:none;">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="saveSectionForm(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold text-cocoa-700 mb-1.5">Nombre de la rutina o sección</label>
+          <input id="section-name-input" type="text" required placeholder="Ej. Rutina de Trabajo, Fines de Semana, Gimnasio..." class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-cream-300 text-sm font-bold text-cocoa-800" />
+        </div>
+        <div id="section-template-wrapper">
+          <label class="block text-xs font-extrabold text-cocoa-700 mb-1.5">Contenido inicial</label>
+          <select id="section-template-select" onchange="updateSectionTemplatePreview()" class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-cream-300 text-sm font-bold text-cocoa-800">
+            <option value="empty">Vacía / En blanco (0 bloques)</option>
+            <option value="copy">Copiar bloques de la rutina actual</option>
+            <option value="default">Plantilla base sugerida (Lunes a Domingo)</option>
+          </select>
+          <p id="section-template-preview" class="mt-2 text-xs text-cocoa-600 bg-white border border-cream-300 rounded-xl px-3 py-2"></p>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" id="btn-delete-section" onclick="deleteCurrentSection()" class="hidden px-4 py-2.5 rounded-xl bg-rose-100 text-rose-800 text-xs font-extrabold transition cursor-pointer" style="border:none;">
+            Eliminar rutina
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeSectionModal()" class="px-4 py-2.5 rounded-xl bg-cream-200 text-cocoa-700 text-xs font-bold cursor-pointer" style="border:none;">Cancelar</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-cocoa-700 text-white text-xs font-extrabold shadow-sm cursor-pointer" style="border:none;">Guardar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1B: EXPORTAR / IMPORTAR RUTINAS ENTRE DISPOSITIVOS              -->
+  <!-- ===================================================================== -->
+  <div id="transfer-modal" class="hidden fixed inset-0 z-50 bg-cocoa-800/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-cream-50 w-full max-w-lg max-h-[92vh] rounded-t-[2rem] sm:rounded-[2rem] border border-cream-300 shadow-2xl flex flex-col overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 bg-white border-b border-cream-300 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-lg text-cocoa-800">Exportar / Importar Rutina</h3>
+          <p class="text-xs text-cocoa-500">Lleva tus rutinas a otro celular, tablet o computadora</p>
+        </div>
+        <button type="button" onclick="closeTransferModal()" class="p-2 rounded-xl bg-cream-100 text-cocoa-600 cursor-pointer" style="border:none;">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <div class="bg-white rounded-2xl border border-cream-300 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-800 flex items-center gap-1.5">
+              <i data-lucide="share-2" class="w-4 h-4 text-sky-600"></i>
+              <span>1. Exportar rutina actual</span>
+            </span>
+            <span id="export-routine-name-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">Rutina</span>
+          </div>
+          <p class="text-xs text-cocoa-600">
+            Copia este código corto o descarga el archivo para abrirlo en otro dispositivo.
+          </p>
+          <textarea id="export-routine-code" readonly rows="2" class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-cream-300 text-[11px] font-mono text-cocoa-700"></textarea>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copyExportRoutineCode()" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-cocoa-700 text-white text-xs font-extrabold transition cursor-pointer" style="border:none;">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copiar código</span>
+            </button>
+            <button type="button" onclick="downloadCurrentRoutineFile()" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-extrabold transition cursor-pointer" style="border:none;">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Descargar archivo</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-cream-300 p-4 space-y-3">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+            <i data-lucide="download-cloud" class="w-4 h-4 text-emerald-600"></i>
+            <span>2. Importar rutina desde otro dispositivo</span>
+          </span>
+          <p class="text-xs text-cocoa-600">
+            Pega el código portátil o selecciona el archivo <code class="font-bold">.json</code> exportado. Se añadirá como una rutina nueva sin borrar las que ya tienes.
+          </p>
+          <textarea id="import-routine-code" rows="2" placeholder="Pega aquí el código de rutina..." class="w-full px-3 py-2 rounded-xl bg-cream-50 border-2 border-cream-300 text-xs font-mono text-cocoa-800"></textarea>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="importRoutineFromCode()" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold transition cursor-pointer" style="border:none;">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              <span>Importar desde código</span>
+            </button>
+            <label class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-cream-200 text-cocoa-800 text-xs font-extrabold transition cursor-pointer">
+              <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+              <span>Subir archivo</span>
+              <input id="import-routine-file" type="file" accept=".json,application/json,text/plain" onchange="handleImportRoutineFile(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: VER DESGLOSE Y TEMPORIZADOR (SOLO EJECUCIÓN / LECTURA)       -->
+  <!-- ===================================================================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-cocoa-800/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-cream-50 w-full max-w-lg max-h-[92vh] rounded-t-[2rem] sm:rounded-[2rem] border border-cream-300 shadow-2xl flex flex-col overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 bg-white border-b border-cream-300 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <span id="detail-time-badge" class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 mb-1">08:00 – 09:00</span>
+          <h3 id="detail-title" class="font-display font-extrabold text-lg text-cocoa-800 truncate">Actividad</h3>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="switchDetailToEditMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold transition cursor-pointer" style="border:none;">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            <span>Editar</span>
+          </button>
+          <button type="button" onclick="closeBlockDetailModal()" class="p-2 rounded-xl bg-cream-100 text-cocoa-600 cursor-pointer" style="border:none;">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="detail-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: CREAR / EDITAR BLOQUE DE ACTIVIDAD Y SUB-PASOS               -->
+  <!-- ===================================================================== -->
+  <div id="block-editor-modal" class="hidden fixed inset-0 z-50 bg-cocoa-800/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-cream-50 w-full max-w-lg max-h-[92vh] rounded-t-[2rem] sm:rounded-[2rem] border border-cream-300 shadow-2xl flex flex-col overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 bg-white border-b border-cream-300 flex items-center justify-between">
+        <h3 id="block-editor-title" class="font-display font-extrabold text-lg text-cocoa-800">Nuevo Bloque de Actividad</h3>
+        <button type="button" onclick="closeBlockEditorModal()" class="p-2 rounded-xl bg-cream-100 text-cocoa-600 cursor-pointer" style="border:none;">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveBlockEditorForm(event)" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold text-cocoa-700 mb-1">Nombre de la actividad</label>
+          <input id="edit-block-title" type="text" required placeholder="Ej. Bloque de estudio, Preparar comida..." class="w-full px-3.5 py-2.5 rounded-2xl bg-white border-2 border-cream-300 text-sm font-bold text-cocoa-800" />
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-extrabold text-cocoa-700 mb-1">Inicio</label>
+            <input id="edit-block-start" type="time" required onchange="recalcEditorDuration()" class="w-full px-3 py-2.5 rounded-2xl bg-white border-2 border-cream-300 text-xs sm:text-sm font-bold text-cocoa-800" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold text-cocoa-700 mb-1">Fin</label>
+            <input id="edit-block-end" type="time" required onchange="recalcEditorDuration()" class="w-full px-3 py-2.5 rounded-2xl bg-white border-2 border-cream-300 text-xs sm:text-sm font-bold text-cocoa-800" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold text-cocoa-700 mb-1">Minutos</label>
+            <input id="edit-block-mins" type="number" min="1" max="720" required oninput="renderEditorSubSteps()" class="w-full px-3 py-2.5 rounded-2xl bg-white border-2 border-cream-300 text-xs sm:text-sm font-bold text-cocoa-800" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-cocoa-700 mb-1.5">Categoría y color</label>
+          <div id="edit-block-colors" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <!-- OPCIÓN PARA APLICAR A TODOS LOS DÍAS DE LA SEMANA -->
+        <label for="edit-block-all-days" class="flex items-center justify-between gap-3 bg-amber-50/80 rounded-2xl border border-amber-200 px-3.5 py-2.5 cursor-pointer transition">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="calendar-range" class="w-4 h-4 text-amber-700 shrink-0"></i>
+            <div>
+              <span class="block text-xs font-extrabold text-cocoa-800">Aplicar a todos los días de la semana</span>
+              <span class="block text-[11px] text-cocoa-600">Si se desmarca, solo se guardará en el día seleccionado</span>
+            </div>
+          </div>
+          <input id="edit-block-all-days" type="checkbox" class="w-4 h-4 rounded shrink-0" />
+        </label>
+
+        <!-- CONFIGURACIÓN DE AVISO Y TONO -->
+        <div class="bg-white rounded-2xl border border-cream-300 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-cocoa-800">Recordatorio / Alarma</span>
+            <input id="edit-block-notify-enabled" type="checkbox" class="w-4 h-4 rounded" />
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <select id="edit-block-notify-mode" class="px-2.5 py-2 rounded-xl bg-cream-50 border border-cream-300 text-xs font-bold text-cocoa-800">
+              <option value="notification">Notificación</option>
+              <option value="alarm">Alarma deslizante</option>
+            </select>
+            <select id="edit-block-notify-offset" class="px-2.5 py-2 rounded-xl bg-cream-50 border border-cream-300 text-xs font-bold text-cocoa-800">
+              <option value="0">A la hora exacta</option>
+              <option value="5">5 min antes</option>
+              <option value="10">10 min antes</option>
+              <option value="15">15 min antes</option>
+            </select>
+            <div class="flex items-center gap-1">
+              <select id="edit-block-notify-sound" class="w-full px-2 py-2 rounded-xl bg-cream-50 border border-cream-300 text-xs font-bold text-cocoa-800">
+                <option value="chime">Campana suave</option>
+                <option value="harp">Arpa tranquila</option>
+                <option value="bell">Despertador claro</option>
+                <option value="marimba">Marimba cálida</option>
+              </select>
+              <button type="button" onclick="playSoundProfile(document.getElementById('edit-block-notify-sound').value)" class="p-2 rounded-xl bg-amber-100 text-amber-800 shrink-0 cursor-pointer" style="border:none;" title="Probar sonido">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PASOS -->
+        <div class="bg-white rounded-2xl border border-cream-300 p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold text-cocoa-800 block">Sub-pasos del bloque</span>
+              <span id="edit-substeps-split-badge" class="text-[11px] font-semibold text-amber-700">Reparto automático de tiempo</span>
+            </div>
+            <button type="button" onclick="addEditorSubStepRow()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold cursor-pointer" style="border:none;">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Añadir paso
+            </button>
+          </div>
+          <div id="edit-substeps-list" class="space-y-2"></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" id="btn-delete-block" onclick="deleteCurrentEditingBlock()" class="hidden px-4 py-2.5 rounded-xl bg-rose-100 text-rose-800 text-xs font-extrabold transition cursor-pointer" style="border:none;">
+            Eliminar bloque
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeBlockEditorModal()" class="px-4 py-2.5 rounded-xl bg-cream-200 text-cocoa-700 text-xs font-bold cursor-pointer" style="border:none;">Cancelar</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-cocoa-700 text-white text-xs font-extrabold shadow-sm cursor-pointer" style="border:none;">Guardar Bloque</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: CENTRO DE AVISOS Y SIMULACRO EN VIVO                         -->
+  <!-- ===================================================================== -->
+  <div id="notifications-modal" class="hidden fixed inset-0 z-50 bg-cocoa-800/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-cream-50 w-full max-w-lg max-h-[92vh] rounded-t-[2rem] sm:rounded-[2rem] border border-cream-300 shadow-2xl flex flex-col overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 bg-white border-b border-cream-300 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-lg text-cocoa-800">Centro de Avisos y Simulacro</h3>
+          <p class="text-xs text-cocoa-500">Prueba cómo suenan y se ven tus notificaciones y alarmas</p>
+        </div>
+        <button type="button" onclick="closeNotificationsModal()" class="p-2 rounded-xl bg-cream-100 text-cocoa-600 cursor-pointer" style="border:none;">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
+        <div class="bg-gradient-to-br rounded-2xl border border-amber-200 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+              <i data-lucide="radio" class="w-4 h-4 text-amber-600"></i>
+              <span>Simulacro de Notificaciones</span>
+            </span>
+            <select id="sim-sound-select" class="px-2.5 py-1.5 rounded-xl bg-white border border-amber-200 text-xs font-bold text-cocoa-800">
+              <option value="chime">Campana suave</option>
+              <option value="harp">Arpa tranquila</option>
+              <option value="bell">Despertador claro</option>
+              <option value="marimba">Marimba cálida</option>
+            </select>
+          </div>
+          <p class="text-xs text-cocoa-600">
+            Ejecuta un simulacro instantáneo para comprobar el banner visual y el sonido de alarma (100% sin internet):
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" onclick="runSimulatedNotification('notification')" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white border border-amber-300 text-cocoa-800 text-xs font-extrabold shadow-xs transition cursor-pointer">
+              <i data-lucide="bell-ring" class="w-4 h-4 text-amber-600"></i>
+              <span>Simular Aviso</span>
+            </button>
+            <button type="button" onclick="runSimulatedNotification('alarm')" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cocoa-700 text-white text-xs font-extrabold shadow-xs transition cursor-pointer" style="border:none;">
+              <i data-lucide="alarm-clock" class="w-4 h-4 text-amber-200"></i>
+              <span>Simular Alarma</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-cocoa-500">Estado de actividades de <span id="notif-modal-day-label">hoy</span></h4>
+          <div id="notif-modal-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: CONFIRMAR REINICIO DEL DÍA                                   -->
+  <!-- ===================================================================== -->
+  <div id="reset-confirm-modal" class="hidden fixed inset-0 z-50 bg-cocoa-800/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-cream-50 w-full max-w-sm rounded-[2rem] border border-cream-300 shadow-2xl p-6 text-center animate-fade-up">
+      <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="rotate-ccw" class="w-7 h-7"></i>
+      </div>
+      <h3 class="font-display font-extrabold text-lg text-cocoa-800 mb-1">¿Reiniciar actividades de hoy?</h3>
+      <p class="text-xs text-cocoa-600 mb-5">Se desmarcarán todos los bloques y sub-pasos completados de este día para comenzar de nuevo.</p>
+      <div class="flex items-center justify-center gap-2.5">
+        <button type="button" onclick="closeResetConfirmModal()" class="px-4 py-2.5 rounded-xl bg-cream-200 text-cocoa-700 text-xs font-bold cursor-pointer" style="border:none;">Cancelar</button>
+        <button type="button" onclick="confirmResetDay()" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold cursor-pointer" style="border:none;">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 6: CALENDARIO EN TIEMPO REAL (DÍAS, MESES Y AÑOS)               -->
+  <!-- ===================================================================== -->
+  <div id="real-calendar-modal" class="hidden fixed inset-0 z-50 bg-cocoa-800/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-cream-50 w-full max-w-md rounded-t-[2rem] sm:rounded-[2rem] border border-cream-300 shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 bg-white border-b border-cream-300 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-lg text-cocoa-800">Calendario en Tiempo Real</h3>
+          <p id="real-cal-today-full" class="text-xs text-cocoa-500 font-semibold">Fecha actual</p>
+        </div>
+        <button type="button" onclick="closeRealCalendarModal()" class="p-2 rounded-xl bg-cream-100 text-cocoa-600 cursor-pointer" style="border:none;">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2 bg-white rounded-2xl border border-cream-300 p-2.5">
+          <button type="button" onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl bg-cream-100 text-cocoa-700 cursor-pointer" style="border:none;" title="Mes anterior">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <select id="cal-month-select" onchange="onCalendarSelectChange()" class="px-2.5 py-1.5 rounded-xl bg-cream-50 border border-cream-300 text-xs sm:text-sm font-extrabold text-cocoa-800"></select>
+            <select id="cal-year-select" onchange="onCalendarSelectChange()" class="px-2.5 py-1.5 rounded-xl bg-cream-50 border border-cream-300 text-xs sm:text-sm font-extrabold text-cocoa-800"></select>
+          </div>
+
+          <button type="button" onclick="changeCalendarMonth(1)" class="p-2 rounded-xl bg-cream-100 text-cocoa-700 cursor-pointer" style="border:none;" title="Mes siguiente">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-cream-300 p-3.5">
+          <div class="grid grid-cols-7 gap-1 text-center mb-2">
+            <span class="text-[11px] font-extrabold text-cocoa-500">Lu</span>
+            <span class="text-[11px] font-extrabold text-cocoa-500">Ma</span>
+            <span class="text-[11px] font-extrabold text-cocoa-500">Mi</span>
+            <span class="text-[11px] font-extrabold text-cocoa-500">Ju</span>
+            <span class="text-[11px] font-extrabold text-cocoa-500">Vi</span>
+            <span class="text-[11px] font-extrabold text-amber-700">Sá</span>
+            <span class="text-[11px] font-extrabold text-amber-700">Do</span>
+          </div>
+          <div id="real-cal-grid" class="grid grid-cols-7 gap-1 text-center"></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="jumpCalendarToToday()" class="px-4 py-2.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold transition cursor-pointer" style="border:none;">
+            Ir a Hoy
+          </button>
+          <span class="text-[11px] text-cocoa-500">Toca cualquier fecha para ir a ese día de la semana</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT DE LA APLICACIÓN (100% OFFLINE CON ÍCONOS SVG INTEGRADOS)  -->
+  <!-- ===================================================================== -->
+  <script>
+    const OFFLINE_SVG_ICONS = {
+      'timer': '<circle cx="12" cy="14" r="8"/><path d="M12 10v4l2 2"/><path d="M9 2h6"/><path d="M12 2v4"/>',
+      'bell-ring': '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/><path d="M22 8c0-2.3-.8-4.3-2-6"/>',
+      'bell-off': '<path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/>',
+      'bell': '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+      'alarm-clock': '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M6.38 18.7 4 21"/><path d="M17.64 18.67 20 21"/>',
+      'chevrons-right': '<path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/>',
+      'sparkles': '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/>',
+      'user': '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+      'user-pen': '<path d="M11.5 15H7a4 4 0 0 0-4 4v2"/><path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><circle cx="10" cy="7" r="4"/>',
+      'arrow-right-circle': '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="m12 16 4-4-4-4"/>',
+      'calendar-check-2': '<path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="m16 20 2 2 4-4"/>',
+      'palette': '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+      'home': '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+      'calendar-days': '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+      'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+      'folder-heart': '<path d="M11 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.5"/><path d="M13.9 17.45c-1.2-1.2-1.14-2.8-.2-3.73a2.43 2.43 0 0 1 3.44 0l.36.34.34-.34a2.43 2.43 0 0 1 3.45-.01c.95.95 1 2.53-.2 3.74L17.5 21Z"/>',
+      'arrow-left-right': '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+      'folder-plus': '<path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+      'settings-2': '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+      'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+      'check-circle-2': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+      'calendar-plus': '<path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M16 19h6"/><path d="M19 16v6"/>',
+      'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+      'share-2': '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+      'copy': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+      'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+      'download-cloud': '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/>',
+      'check': '<path d="M20 6 9 17l-5-5"/>',
+      'folder-open': '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
+      'pencil': '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+      'calendar-range': '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M17 14h-6"/><path d="M13 18H7"/><path d="M7 14h.01"/><path d="M17 18h.01"/>',
+      'volume-2': '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',
+      'radio': '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
+      'chevron-left': '<path d="m15 18-6-6 6-6"/>',
+      'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+      'chevron-up': '<path d="m18 15-6-6-6 6"/>',
+      'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+      'briefcase': '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+      'book-open': '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+      'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+      'heart': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+      'utensils': '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+      'activity': '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+      'moon': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+      'trash-2': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+      'play': '<polygon points="6 3 20 12 6 21 6 3"/>',
+      'pause': '<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>'
+    };
+
+    function safeCreateIcons() {
+      const nodes = document.querySelectorAll('i[data-lucide]');
+      nodes.forEach(el => {
+        const name = el.getAttribute('data-lucide');
+        const paths = OFFLINE_SVG_ICONS[name] || '<circle cx="12" cy="12" r="9"/>';
+        const cls = el.getAttribute('class') || 'w-4 h-4';
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2.2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('class', cls);
+        svg.innerHTML = paths;
+        el.replaceWith(svg);
+      });
+    }
+
+    const STORAGE_KEY = 'mi_rutina_diaria_v2_simple';
+
+    const DAYS = [
+      { id: 'lunes', label: 'Lunes', short: 'Lun' },
+      { id: 'martes', label: 'Martes', short: 'Mar' },
+      { id: 'miercoles', label: 'Miércoles', short: 'Mié' },
+      { id: 'jueves', label: 'Jueves', short: 'Jue' },
+      { id: 'viernes', label: 'Viernes', short: 'Vie' },
+      { id: 'sabado', label: 'Sábado', short: 'Sáb' },
+      { id: 'domingo', label: 'Domingo', short: 'Dom' }
+    ];
+
+    const MONTH_NAMES = [
+      'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+    ];
+
+    const COLOR_PALETTE = {
+      sky: {
+        name: 'Trabajo',
+        icon: 'briefcase',
+        bg: 'bg-sky-50/95',
+        cardBg: 'bg-sky-100/95',
+        border: 'border-sky-300',
+        badge: 'bg-sky-100 text-sky-900',
+        iconBg: 'bg-sky-200/80 text-sky-800',
+        dot: 'bg-sky-400',
+        accent: 'accent-sky-600',
+        summary: 'Tareas laborales, avance de proyectos, reuniones, correos importantes, entregas y bloques de enfoque profesional.'
+      },
+      purple: {
+        name: 'Estudio',
+        icon: 'book-open',
+        bg: 'bg-purple-50/95',
+        cardBg: 'bg-purple-100/95',
+        border: 'border-purple-300',
+        badge: 'bg-purple-100 text-purple-900',
+        iconBg: 'bg-purple-200/80 text-purple-800',
+        dot: 'bg-purple-400',
+        accent: 'accent-purple-600',
+        summary: 'Clases, lectura activa, práctica de idiomas, cursos, repaso de apuntes y preparación de exámenes o tareas.'
+      },
+      amber: {
+        name: 'Limpieza y Orden',
+        icon: 'sparkles',
+        bg: 'bg-amber-50/95',
+        cardBg: 'bg-amber-100/95',
+        border: 'border-amber-300',
+        badge: 'bg-amber-100 text-amber-900',
+        iconBg: 'bg-amber-200/80 text-amber-800',
+        dot: 'bg-amber-400',
+        accent: 'accent-amber-600',
+        summary: 'Recoger la habitación, tender la cama, despejar el escritorio, lavar ropa, barrer y mantener ordenado tu espacio.'
+      },
+      emerald: {
+        name: 'Tiempo Libre',
+        icon: 'sun',
+        bg: 'bg-emerald-50/95',
+        cardBg: 'bg-emerald-100/95',
+        border: 'border-emerald-300',
+        badge: 'bg-emerald-100 text-emerald-900',
+        iconBg: 'bg-emerald-200/80 text-emerald-800',
+        dot: 'bg-emerald-400',
+        accent: 'accent-emerald-600',
+        summary: 'Hobbies, ver series o películas, salir a pasear, escuchar música, convivir con amigos o disfrutar tiempo sin reloj.'
+      },
+      rose: {
+        name: 'Salud y Autocuidado',
+        icon: 'heart',
+        bg: 'bg-rose-50/95',
+        cardBg: 'bg-rose-100/95',
+        border: 'border-rose-300',
+        badge: 'bg-rose-100 text-rose-900',
+        iconBg: 'bg-rose-200/80 text-rose-800',
+        dot: 'bg-rose-400',
+        accent: 'accent-rose-600',
+        summary: 'Higiene personal, skincare, hidratación, meditación, citas médicas, pausas activas y cuidado emocional.'
+      },
+      orange: {
+        name: 'Comidas y Cocina',
+        icon: 'utensils',
+        bg: 'bg-orange-50/95',
+        cardBg: 'bg-orange-100/95',
+        border: 'border-orange-300',
+        badge: 'bg-orange-100 text-orange-900',
+        iconBg: 'bg-orange-200/80 text-orange-800',
+        dot: 'bg-orange-400',
+        accent: 'accent-orange-600',
+        summary: 'Preparar alimentos, desayunar, comer, cenar, colaciones saludables y organizar despensa o utensilios.'
+      },
+      teal: {
+        name: 'Ejercicio y Movimiento',
+        icon: 'activity',
+        bg: 'bg-teal-50/95',
+        cardBg: 'bg-teal-100/95',
+        border: 'border-teal-300',
+        badge: 'bg-teal-100 text-teal-900',
+        iconBg: 'bg-teal-200/80 text-teal-800',
+        dot: 'bg-teal-400',
+        accent: 'accent-teal-600',
+        summary: 'Rutina de gimnasio, caminatas, correr, yoga, estiramientos matutinos o cualquier deporte.'
+      },
+      indigo: {
+        name: 'Descanso y Sueño',
+        icon: 'moon',
+        bg: 'bg-indigo-50/95',
+        cardBg: 'bg-indigo-100/95',
+        border: 'border-indigo-300',
+        badge: 'bg-indigo-100 text-indigo-900',
+        iconBg: 'bg-indigo-200/80 text-indigo-800',
+        dot: 'bg-indigo-400',
+        accent: 'accent-indigo-600',
+        summary: 'Desconexión de pantallas, ritual nocturno antes de dormir, siestas breves y horas de descanso profundo.'
+      }
+    };
+
+    function createSuggestedRoutineDays() {
+      const uid = () => 'blk-' + Math.random().toString(36).slice(2, 9);
+      const suid = () => 'stp-' + Math.random().toString(36).slice(2, 9);
+      const weekdayTemplate = () => ([
+        {
+          id: uid(),
+          title: 'Ritual Matutino y Desayuno',
+          startTime: '07:30',
+          endTime: '08:30',
+          durationMinutes: 60,
+          color: 'rose',
+          completed: false,
+          notifyEnabled: true,
+          notifyMode: 'notification',
+          notifyOffset: 0,
+          notifySound: 'chime',
+          subSteps: [
+            { id: suid(), title: 'Hidratarse y estirar el cuerpo 10 min', completed: false },
+            { id: suid(), title: 'Aseo personal y tender la cama', completed: false },
+            { id: suid(), title: 'Desayuno tranquilo sin pantallas', completed: false }
+          ]
+        },
+        {
+          id: uid(),
+          title: 'Bloque Principal de Trabajo',
+          startTime: '09:00',
+          endTime: '11:30',
+          durationMinutes: 150,
+          color: 'sky',
+          completed: false,
+          notifyEnabled: true,
+          notifyMode: 'alarm',
+          notifyOffset: 5,
+          notifySound: 'bell',
+          subSteps: [
+            { id: suid(), title: 'Revisar prioridades del día', completed: false },
+            { id: suid(), title: 'Avanzar tarea principal sin distracciones', completed: false }
+          ]
+        },
+        {
+          id: uid(),
+          title: 'Estudio y Aprendizaje Guiado',
+          startTime: '16:00',
+          endTime: '17:00',
+          durationMinutes: 60,
+          color: 'purple',
+          completed: false,
+          notifyEnabled: true,
+          notifyMode: 'notification',
+          notifyOffset: 0,
+          notifySound: 'harp',
+          subSteps: [
+            { id: suid(), title: 'Repasar notas anteriores', completed: false },
+            { id: suid(), title: 'Práctica o lectura activa', completed: false }
+          ]
+        },
+        {
+          id: uid(),
+          title: 'Orden Rápido del Espacio',
+          startTime: '19:00',
+          endTime: '19:30',
+          durationMinutes: 30,
+          color: 'amber',
+          completed: false,
+          notifyEnabled: false,
+          notifyMode: 'notification',
+          notifyOffset: 0,
+          notifySound: 'marimba',
+          subSteps: [
+            { id: suid(), title: 'Despejar escritorio y recoger objetos', completed: false }
+          ]
+        },
+        {
+          id: uid(),
+          title: 'Tiempo Libre y Descanso',
+          startTime: '20:30',
+          endTime: '22:00',
+          durationMinutes: 90,
+          color: 'emerald',
+          completed: false,
+          notifyEnabled: false,
+          notifyMode: 'notification',
+          notifyOffset: 0,
+          notifySound: 'chime',
+          subSteps: []
+        }
+      ]);
+
+      const weekendTemplate = () => ([
+        {
+          id: uid(),
+          title: 'Mañana Sin Prisas y Café',
+          startTime: '09:00',
+          endTime: '10:30',
+          durationMinutes: 90,
+          color: 'rose',
+          completed: false,
+          notifyEnabled: false,
+          notifyMode: 'notification',
+          notifyOffset: 0,
+          notifySound: 'harp',
+          subSteps: [
+            { id: suid(), title: 'Desayuno especial de fin de semana', completed: false }
+          ]
+        },
+        {
+          id: uid(),
+          title: 'Limpieza General y Organización',
+          startTime: '11:00',
+          endTime: '12:30',
+          durationMinutes: 90,
+          color: 'amber',
+          completed: false,
+          notifyEnabled: true,
+          notifyMode: 'notification',
+          notifyOffset: 0,
+          notifySound: 'marimba',
+          subSteps: [
+            { id: suid(), title: 'Ordenar habitación y ropa', completed: false },
+            { id: suid(), title: 'Preparar pendientes de la próxima semana', completed: false }
+          ]
+        },
+        {
+          id: uid(),
+          title: 'Actividad Recreativa / Aire Libre',
+          startTime: '16:30',
+          endTime: '18:30',
+          durationMinutes: 120,
+          color: 'emerald',
+          completed: false,
+          notifyEnabled: false,
+          notifyMode: 'notification',
+          notifyOffset: 0,
+          notifySound: 'chime',
+          subSteps: []
+        }
+      ]);
+
+      return {
+        lunes: weekdayTemplate(),
+        martes: weekdayTemplate(),
+        miercoles: weekdayTemplate(),
+        jueves: weekdayTemplate(),
+        viernes: weekdayTemplate(),
+        sabado: weekendTemplate(),
+        domingo: weekendTemplate()
+      };
+    }
+
+    function createEmptyDays() {
+      return {
+        lunes: [],
+        martes: [],
+        miercoles: [],
+        jueves: [],
+        viernes: [],
+        sabado: [],
+        domingo: []
+      };
+    }
+
+    function getTodayDayId() {
+      const idx = new Date().getDay();
+      const map = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+      return map[idx] || 'lunes';
+    }
+
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.sections) && parsed.sections.length > 0) {
+            return {
+              userName: parsed.userName || '',
+              notificationsEnabled: parsed.notificationsEnabled !== false,
+              selectedSectionId: parsed.selectedSectionId || parsed.sections[0].id,
+              selectedDay: parsed.selectedDay || getTodayDayId(),
+              sections: parsed.sections
+            };
+          }
+        }
+      } catch (e) {}
+
+      const defaultSecId = 'sec-default';
+      return {
+        userName: '',
+        notificationsEnabled: true,
+        selectedSectionId: defaultSecId,
+        selectedDay: getTodayDayId(),
+        sections: [
+          {
+            id: defaultSecId,
+            name: 'Rutina General',
+            days: createSuggestedRoutineDays()
+          }
+        ]
+      };
+    }
+
+    let appState = loadInitialState();
+    let currentDetailBlockId = null;
+    let editingBlockId = null;
+    let editorSelectedColor = 'sky';
+    let editorSubStepsDraft = [];
+    let sectionModalMode = 'create';
+    let draggedBlockId = null;
+    let triggeredAlertsSet = new Set();
+    let activeAlarmInterval = null;
+    let currentAlarmBlockId = null;
+    let selectedCoverCategoryKey = null;
+
+    let activeTimer = {
+      blockId: null,
+      dayId: null,
+      sectionId: null,
+      remainingSeconds: 0,
+      totalSeconds: 0,
+      running: false,
+      intervalId: null,
+      announcedSubStepIndices: new Set()
+    };
+
+    const nowInit = new Date();
+    let calViewYear = nowInit.getFullYear();
+    let calViewMonth = nowInit.getMonth();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function getCurrentSection() {
+      return appState.sections.find(s => s.id === appState.selectedSectionId) || appState.sections[0];
+    }
+
+    function getBlocksForDay(dayId) {
+      const sec = getCurrentSection();
+      if (!sec) return [];
+      if (!sec.days[dayId]) sec.days[dayId] = [];
+      return sec.days[dayId];
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(title, message = '', tone = 'amber') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toneStyles = {
+        amber: 'bg-amber-50 border-amber-300 text-amber-950',
+        emerald: 'bg-emerald-50 border-emerald-300 text-emerald-950',
+        rose: 'bg-rose-50 border-rose-300 text-rose-950',
+        sky: 'bg-sky-50 border-sky-300 text-sky-950'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-2xl border-2 p-3.5 shadow-float animate-fade-up ${toneStyles[tone] || toneStyles.amber}`;
+      el.innerHTML = `
+        <p class="font-display font-extrabold text-xs sm:text-sm">${escapeHtml(title)}</p>
+        ${message ? `<p class="text-xs opacity-85 mt-0.5">${escapeHtml(message)}</p>` : ''}
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3600);
+    }
+
+    // =====================================================================
+    // REPARTO DE TIEMPO ENTRE SUB-PASOS (SUGERIDO + EDITABLE)
+    // =====================================================================
+    function computeSubStepsAllocation(totalMinutes, subSteps) {
+      const count = Array.isArray(subSteps) ? subSteps.length : 0;
+      const safeTotalMins = Math.max(1, Number(totalMinutes) || 1);
+      const totalSec = Math.round(safeTotalMins * 60);
+      if (count === 0) return [];
+
+      let manualSecSum = 0;
+      let autoCount = 0;
+      subSteps.forEach(s => {
+        const cm = Number(s.customMinutes);
+        if (Number.isFinite(cm) && cm > 0) {
+          manualSecSum += Math.round(cm * 60);
+        } else {
+          autoCount++;
+        }
+      });
+
+      const remainingSec = Math.max(0, totalSec - manualSecSum);
+      const autoEachSec = autoCount > 0 ? Math.floor(remainingSec / autoCount) : 0;
+      let autoRemainder = autoCount > 0 ? remainingSec % autoCount : 0;
+
+      return subSteps.map(s => {
+        const cm = Number(s.customMinutes);
+        const isManual = Number.isFinite(cm) && cm > 0;
+        let durSec = 0;
+        if (isManual) {
+          durSec = Math.round(cm * 60);
+        } else {
+          durSec = autoEachSec + (autoRemainder > 0 ? 1 : 0);
+          if (autoRemainder > 0) autoRemainder--;
+        }
+        const minsFloat = Number((durSec / 60).toFixed(2));
+        return {
+          durationSec: durSec,
+          isManual,
+          inputMinutesValue: isManual ? cm : minsFloat,
+          formattedLabel: formatSecondsReadable(durSec)
+        };
+      });
+    }
+
+    function formatSecondsReadable(sec) {
+      const s = Math.max(0, Math.round(sec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      if (m === 0) return `${rem}s`;
+      if (rem === 0) return `${m} min`;
+      return `${m}m ${rem}s`;
+    }
+
+    function formatTimerClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // =====================================================================
+    // NOMBRE DE USUARIO Y NAVEGACIÓN ENTRE VISTAS
+    // =====================================================================
+    function handleInitialNameSubmit(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('initial-user-name');
+      const err = document.getElementById('initial-auth-error');
+      const val = (input ? input.value : '').trim();
+      if (!val) {
+        if (err) {
+          err.textContent = 'Por favor escribe tu nombre para continuar.';
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+      if (err) err.classList.add('hidden');
+      appState.userName = val;
+      saveState();
+      updatePersonalizedLabels();
+      switchView('cover');
+      showToast(`¡Bienvenido/a, ${val}!`, 'Tu planificador diario está listo.', 'emerald');
+    }
+
+    function openChangeNameModal() {
+      const modal = document.getElementById('name-modal');
+      const input = document.getElementById('edit-user-name-input');
+      if (input) input.value = appState.userName || '';
+      if (modal) modal.classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function closeChangeNameModal() {
+      const modal = document.getElementById('name-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function saveUpdatedUserName(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('edit-user-name-input');
+      const val = (input ? input.value : '').trim();
+      if (!val) return;
+      appState.userName = val;
+      saveState();
+      updatePersonalizedLabels();
+      closeChangeNameModal();
+      showToast('Nombre actualizado', `¡Listo, ${val}!`, 'emerald');
+    }
+
+    function updatePersonalizedLabels() {
+      const name = (appState.userName || '').trim();
+      const greetEl = document.getElementById('cover-user-greeting');
+      const coverTitle = document.getElementById('cover-main-title');
+      const agendaTitle = document.getElementById('agenda-header-title');
+      const pillEl = document.getElementById('header-user-name-pill');
+
+      if (greetEl) greetEl.textContent = name ? `¡Hola, ${name}!` : '¡Hola!';
+      if (coverTitle) coverTitle.textContent = name ? `RUTINA DE ${name.toUpperCase()}` : 'MI RUTINA DIARIA';
+      if (agendaTitle) agendaTitle.textContent = name ? `Rutina de ${name}` : 'Mi Rutina Diaria';
+      if (pillEl) pillEl.textContent = name || 'Usuario';
+    }
+
+    function switchView(viewName) {
+      const vAuth = document.getElementById('view-auth');
+      const vCover = document.getElementById('view-cover');
+      const vAgenda = document.getElementById('view-agenda');
+      if (vAuth) vAuth.classList.add('hidden');
+      if (vCover) vCover.classList.add('hidden');
+      if (vAgenda) vAgenda.classList.add('hidden');
+
+      if (viewName === 'auth') {
+        if (vAuth) vAuth.classList.remove('hidden');
+      } else if (viewName === 'cover') {
+        updatePersonalizedLabels();
+        renderCoverColorGuide();
+        if (vCover) vCover.classList.remove('hidden');
+      } else {
+        updatePersonalizedLabels();
+        renderAgenda();
+        if (vAgenda) vAgenda.classList.remove('hidden');
+      }
+      safeCreateIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCoverColorGuide() {
+      const container = document.getElementById('cover-color-guide');
+      if (!container) return;
+      container.innerHTML = Object.entries(COLOR_PALETTE).map(([key, cfg]) => {
+        const isOpen = selectedCoverCategoryKey === key;
+        return `
+          <div class="rounded-2xl ${cfg.cardBg} border-2 ${cfg.border} p-3 transition shadow-2xs">
+            <button type="button" onclick="toggleCoverCategoryDetail('${key}')" class="w-full flex items-center justify-between gap-2 text-left cursor-pointer" style="background:transparent;border:none;">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-7 h-7 rounded-xl ${cfg.iconBg} flex items-center justify-center shrink-0">
+                  <i data-lucide="${cfg.icon}" class="w-4 h-4"></i>
+                </span>
+                <span class="text-xs font-extrabold text-cocoa-800 truncate">${escapeHtml(cfg.name)}</span>
+              </div>
+              <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-cocoa-600 shrink-0"></i>
+            </button>
+            ${isOpen ? `
+              <p class="mt-2 pt-2 border-t border-cream-300/80 text-xs text-cocoa-700 leading-relaxed font-medium animate-fade-up">
+                ${escapeHtml(cfg.summary)}
+              </p>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+      safeCreateIcons();
+    }
+
+    function toggleCoverCategoryDetail(key) {
+      selectedCoverCategoryKey = (selectedCoverCategoryKey === key) ? null : key;
+      renderCoverColorGuide();
+    }
+
+    function renderAgenda() {
+      renderSectionsBar();
+      renderDaySelector();
+      renderBlocksList();
+      updateNotificationHeaderButton();
+      updateActiveAlertsBadge();
+      safeCreateIcons();
+    }
+
+    function renderSectionsBar() {
+      const container = document.getElementById('sections-bar');
+      if (!container) return;
+      container.innerHTML = appState.sections.map(sec => {
+        const isActive = sec.id === appState.selectedSectionId;
+        return `
+          <button type="button" onclick="selectSection('${sec.id}')" style="${isActive ? 'border:none;' : ''}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-extrabold whitespace-nowrap transition shrink-0 cursor-pointer ${
+            isActive
+              ? 'bg-cocoa-700 text-white shadow-xs'
+              : 'bg-cream-100 text-cocoa-700 border border-cream-300'
+          }">
+            <i data-lucide="folder-heart" class="w-3.5 h-3.5 ${isActive ? 'text-amber-200' : 'text-amber-600'}"></i>
+            <span>${escapeHtml(sec.name)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectSection(sectionId) {
+      appState.selectedSectionId = sectionId;
+      saveState();
+      renderAgenda();
+    }
+
+    function renderDaySelector() {
+      const container = document.getElementById('day-selector');
+      if (!container) return;
+      const todayId = getTodayDayId();
+
+      container.innerHTML = DAYS.map(day => {
+        const isSelected = day.id === appState.selectedDay;
+        const isToday = day.id === todayId;
+        const dayBlocks = getBlocksForDay(day.id);
+        const allDone = dayBlocks.length > 0 && dayBlocks.every(b => b.completed);
+
+        return `
+          <button type="button" onclick="selectDay('${day.id}')" style="${isSelected ? 'border:none;' : ''}" class="relative flex-1 min-w-[4.4rem] flex flex-col items-center justify-center py-2.5 px-2 rounded-2xl transition cursor-pointer ${
+            isSelected
+              ? 'bg-cocoa-700 text-white shadow-sm'
+              : 'bg-cream-100 text-cocoa-700 border border-cream-300'
+          }">
+            ${isToday ? `<span class="w-2 h-2 rounded-full bg-emerald-400 mb-1" title="Hoy"></span>` : `<span class="w-2 h-2 mb-1"></span>`}
+            <span class="text-xs font-extrabold">${escapeHtml(day.label)}</span>
+            ${allDone ? `<span class="mt-1 w-1.5 h-1.5 rounded-full bg-amber-300"></span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      const dayObj = DAYS.find(d => d.id === appState.selectedDay) || DAYS[0];
+      const dayLabel = document.getElementById('selected-day-label');
+      if (dayLabel) dayLabel.textContent = dayObj.label;
+    }
+
+    function selectDay(dayId) {
+      appState.selectedDay = dayId;
+      saveState();
+      renderAgenda();
+    }
+
+    function renderBlocksList() {
+      const listEl = document.getElementById('blocks-list');
+      const emptyEl = document.getElementById('empty-blocks-state');
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+      if (!listEl) return;
+
+      const blocks = getBlocksForDay(appState.selectedDay);
+      const total = blocks.length;
+      const doneCount = blocks.filter(b => b.completed).length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      if (progressText) progressText.textContent = `${pct}% (${doneCount} de ${total} bloques)`;
+      if (progressBar) progressBar.style.width = `${pct}%`;
+
+      if (total === 0) {
+        listEl.innerHTML = '';
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add('hidden');
+
+      listEl.innerHTML = blocks.map(blk => {
+        const pal = COLOR_PALETTE[blk.color] || COLOR_PALETTE.sky;
+        const subSteps = Array.isArray(blk.subSteps) ? blk.subSteps : [];
+        const subDone = subSteps.filter(s => s.completed).length;
+        const isRunningThis = activeTimer.blockId === blk.id && activeTimer.running;
+
+        return `
+          <div
+            draggable="true"
+            ondragstart="handleBlockDragStart(event, '${blk.id}')"
+            ondragover="handleBlockDragOver(event)"
+            ondrop="handleBlockDrop(event, '${blk.id}')"
+            ondragend="handleBlockDragEnd(event)"
+            onclick="openBlockDetailModal('${blk.id}')"
+            class="group relative rounded-3xl ${pal.bg} border-2 ${pal.border} p-4 sm:p-5 shadow-card transition cursor-pointer ${
+              blk.completed ? 'opacity-75' : ''
+            }"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3 min-w-0">
+                <button
+                  type="button"
+                  onclick="toggleBlockComplete('${blk.id}', event)"
+                  class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${
+                    blk.completed
+                      ? 'bg-emerald-500 border-emerald-500 text-white'
+                      : 'bg-white border-cocoa-400/60 text-transparent'
+                  }"
+                  title="Marcar actividad completada"
+                >
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </button>
+
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${pal.badge}">
+                      <i data-lucide="${pal.icon}" class="w-3 h-3"></i>
+                      <span>${escapeHtml(pal.name)}</span>
+                    </span>
+                    <span class="text-xs font-extrabold text-cocoa-600">
+                      ${escapeHtml(blk.startTime)} – ${escapeHtml(blk.endTime)} · ${blk.durationMinutes} min
+                    </span>
+                    ${blk.notifyEnabled ? `
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 border border-cream-300 text-[10px] font-extrabold text-cocoa-700">
+                        <i data-lucide="${blk.notifyMode === 'alarm' ? 'alarm-clock' : 'bell'}" class="w-3 h-3 text-amber-600"></i>
+                        <span>${blk.notifyMode === 'alarm' ? 'Alarma' : 'Aviso'}</span>
+                      </span>
+                    ` : ''}
+                    ${isRunningThis ? `
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cocoa-800 text-amber-300 text-[10px] font-extrabold">
+                        <i data-lucide="timer" class="w-3 h-3"></i>
+                        <span>En curso</span>
+                      </span>
+                    ` : ''}
+                  </div>
+
+                  <h3 class="font-display font-extrabold text-base sm:text-lg text-cocoa-800 leading-tight ${
+                    blk.completed ? 'line-through opacity-75' : ''
+                  }">
+                    ${escapeHtml(blk.title)}
+                  </h3>
+
+                  ${subSteps.length > 0 ? `
+                    <p class="text-xs font-bold text-cocoa-600 mt-1.5">
+                      Sub-pasos: <span class="text-cocoa-800">${subDone}/${subSteps.length} completados</span>
+                    </p>
+                  ` : ''}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="event.stopPropagation(); openEditBlockModal('${blk.id}')"
+                class="p-2 rounded-xl bg-white/85 border border-cream-300 text-cocoa-600 shrink-0 transition cursor-pointer"
+                title="Editar bloque"
+              >
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      safeCreateIcons();
+    }
+
+    function toggleBlockComplete(blockId, e) {
+      if (e) e.stopPropagation();
+      const blocks = getBlocksForDay(appState.selectedDay);
+      const blk = blocks.find(b => b.id === blockId);
+      if (!blk) return;
+      blk.completed = !blk.completed;
+      if (Array.isArray(blk.subSteps)) {
+        blk.subSteps.forEach(s => { s.completed = blk.completed; });
+      }
+      saveState();
+      renderBlocksList();
+      updateActiveAlertsBadge();
+
+      if (blk.completed) {
+        showToast('Actividad completada', `Completaste "${blk.title}".`, 'emerald');
+        sendSystemNotification('Actividad completada', `Completaste "${blk.title}".`);
+      } else {
+        showToast('Actividad marcada como incompleta', `"${blk.title}" volvió a pendientes.`, 'amber');
+      }
+    }
+
+    // =====================================================================
+    // DRAG & DROP PARA REORDENAR BLOQUES
+    // =====================================================================
+    function handleBlockDragStart(e, blockId) {
+      draggedBlockId = blockId;
+      if (e.currentTarget) e.currentTarget.classList.add('dragging-card');
+    }
+
+    function handleBlockDragOver(e) {
+      e.preventDefault();
+    }
+
+    function handleBlockDrop(e, targetBlockId) {
+      e.preventDefault();
+      if (!draggedBlockId || draggedBlockId === targetBlockId) return;
+      const blocks = getBlocksForDay(appState.selectedDay);
+      const fromIdx = blocks.findIndex(b => b.id === draggedBlockId);
+      const toIdx = blocks.findIndex(b => b.id === targetBlockId);
+      if (fromIdx === -1 || toIdx === -1) return;
+      const [moved] = blocks.splice(fromIdx, 1);
+      blocks.splice(toIdx, 0, moved);
+      saveState();
+      renderBlocksList();
+    }
+
+    function handleBlockDragEnd(e) {
+      draggedBlockId = null;
+      if (e.currentTarget) e.currentTarget.classList.remove('dragging-card');
+    }
+
+    // =====================================================================
+    // MODAL DE DETALLE Y TEMPORIZADOR DE BLOQUE
+    // =====================================================================
+    function openBlockDetailModal(blockId) {
+      currentDetailBlockId = blockId;
+      const modal = document.getElementById('detail-modal');
+      if (modal) modal.classList.remove('hidden');
+      renderBlockDetailBody();
+      safeCreateIcons();
+    }
+
+    function closeBlockDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      if (modal) modal.classList.add('hidden');
+      currentDetailBlockId = null;
+    }
+
+    function switchDetailToEditMode() {
+      const id = currentDetailBlockId;
+      closeBlockDetailModal();
+      if (id) openEditBlockModal(id);
+    }
+
+    function renderBlockDetailBody() {
+      const blocks = getBlocksForDay(appState.selectedDay);
+      const blk = blocks.find(b => b.id === currentDetailBlockId);
+      if (!blk) return;
+
+      const pal = COLOR_PALETTE[blk.color] || COLOR_PALETTE.sky;
+      const timeBadge = document.getElementById('detail-time-badge');
+      const titleEl = document.getElementById('detail-title');
+      const bodyEl = document.getElementById('detail-modal-body');
+
+      if (timeBadge) {
+        timeBadge.className = `inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1 ${pal.badge}`;
+        timeBadge.textContent = `${blk.startTime} – ${blk.endTime} · ${blk.durationMinutes} min`;
+      }
+      if (titleEl) titleEl.textContent = blk.title;
+
+      const isThisTimerActive = activeTimer.blockId === blk.id;
+      const displaySec = isThisTimerActive ? activeTimer.remainingSeconds : Math.round((blk.durationMinutes || 30) * 60);
+      const totalSec = isThisTimerActive ? activeTimer.totalSeconds : Math.round((blk.durationMinutes || 30) * 60);
+      const elapsedSec = Math.max(0, totalSec - displaySec);
+
+      const subSteps = Array.isArray(blk.subSteps) ? blk.subSteps : [];
+      const allocations = computeSubStepsAllocation(blk.durationMinutes, subSteps);
+
+      let cumulativeSec = 0;
+      const subStepsHtml = subSteps.length > 0
+        ? subSteps.map((step, idx) => {
+            const alloc = allocations[idx];
+            const startRange = cumulativeSec;
+            const endRange = cumulativeSec + alloc.durationSec;
+            cumulativeSec = endRange;
+            const isCurrentSub = isThisTimerActive && activeTimer.running && elapsedSec >= startRange && elapsedSec < endRange;
+
+            return `
+              <div onclick="toggleSubStepComplete('${blk.id}', '${step.id}')" class="flex items-center justify-between gap-3 p-3 rounded-2xl border cursor-pointer transition ${
+                isCurrentSub
+                  ? 'bg-amber-100/90 border-amber-400 shadow-xs'
+                  : 'bg-white border-cream-300'
+              }">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 ${
+                    step.completed
+                      ? 'bg-emerald-500 border-emerald-500 text-white'
+                      : 'border-cocoa-400/60 bg-cream-50 text-transparent'
+                  }">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span class="text-xs sm:text-sm font-bold text-cocoa-800 truncate ${step.completed ? 'line-through opacity-60' : ''}">
+                    ${escapeHtml(step.title)}
+                  </span>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-xl shrink-0 ${
+                  isCurrentSub ? 'bg-cocoa-800 text-amber-200' : 'bg-cream-200 text-cocoa-700'
+                }">
+                  ${escapeHtml(alloc.formattedLabel)}
+                </span>
+              </div>
+            `;
+          }).join('')
+        : `<p class="text-xs text-cocoa-500 bg-white rounded-2xl border border-cream-300 p-4 text-center">Este bloque no tiene sub-pasos todavía. Puedes añadirlos pulsando <strong>Editar</strong>.</p>`;
+
+      if (bodyEl) {
+        bodyEl.innerHTML = `
+          <div class="bg-white rounded-3xl border border-cream-300 p-5 text-center shadow-card">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-cocoa-500">Temporizador del Bloque</span>
+            <div id="detail-timer-clock" class="font-display font-extrabold text-4xl sm:text-5xl text-cocoa-800 tabular-nums my-2">
+              ${formatTimerClock(displaySec)}
+            </div>
+            <div class="flex items-center justify-center gap-2.5 mt-3">
+              <button type="button" onclick="toggleBlockTimer('${blk.id}')" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-2xl bg-cocoa-700 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer" style="border:none;">
+                <i data-lucide="${isThisTimerActive && activeTimer.running ? 'pause' : 'play'}" class="w-4 h-4 text-amber-200"></i>
+                <span>${isThisTimerActive && activeTimer.running ? 'Pausar' : 'Iniciar'}</span>
+              </button>
+              <button type="button" onclick="resetBlockTimer('${blk.id}')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-cream-200 text-cocoa-800 text-xs sm:text-sm font-bold cursor-pointer" style="border:none;">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>Reiniciar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-1">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-cocoa-600">Desglose de Sub-pasos</h4>
+              <span class="text-[11px] font-bold text-amber-700">${subSteps.length} ${subSteps.length === 1 ? 'paso' : 'pasos'}</span>
+            </div>
+            <div class="space-y-2">${subStepsHtml}</div>
+          </div>
+        `;
+      }
+      safeCreateIcons();
+    }
+
+    function toggleSubStepComplete(blockId, subStepId) {
+      const blocks = getBlocksForDay(appState.selectedDay);
+      const blk = blocks.find(b => b.id === blockId);
+      if (!blk || !Array.isArray(blk.subSteps)) return;
+      const st = blk.subSteps.find(s => s.id === subStepId);
+      if (!st) return;
+      st.completed = !st.completed;
+      blk.completed = blk.subSteps.length > 0 && blk.subSteps.every(s => s.completed);
+      saveState();
+      renderBlockDetailBody();
+      renderBlocksList();
+      updateActiveAlertsBadge();
+    }
+
+    // =====================================================================
+    // TEMPORIZADOR CONTINUO CON NOTIFICACIÓN DE SUB-PASOS Y BARRA FLOTANTE
+    // =====================================================================
+    function toggleBlockTimer(blockId) {
+      const blocks = getBlocksForDay(appState.selectedDay);
+      const blk = blocks.find(b => b.id === blockId);
+      if (!blk) return;
+
+      if (activeTimer.blockId === blockId) {
+        activeTimer.running = !activeTimer.running;
+      } else {
+        if (activeTimer.intervalId) clearInterval(activeTimer.intervalId);
+        const totalSec = Math.max(60, Math.round((blk.durationMinutes || 30) * 60));
+        activeTimer = {
+          blockId: blk.id,
+          dayId: appState.selectedDay,
+          sectionId: appState.selectedSectionId,
+          remainingSeconds: totalSec,
+          totalSeconds: totalSec,
+          running: true,
+          intervalId: null,
+          announcedSubStepIndices: new Set()
+        };
+      }
+
+      if (activeTimer.running) {
+        if (activeTimer.intervalId) clearInterval(activeTimer.intervalId);
+        activeTimer.intervalId = setInterval(tickActiveTimer, 1000);
+      } else if (activeTimer.intervalId) {
+        clearInterval(activeTimer.intervalId);
+        activeTimer.intervalId = null;
+      }
+
+      updateFloatingTimerUI();
+      renderBlockDetailBody();
+      renderBlocksList();
+    }
+
+    function resetBlockTimer(blockId) {
+      const blocks = getBlocksForDay(appState.selectedDay);
+      const blk = blocks.find(b => b.id === blockId);
+      if (!blk) return;
+      if (activeTimer.intervalId) clearInterval(activeTimer.intervalId);
+      const totalSec = Math.max(60, Math.round((blk.durationMinutes || 30) * 60));
+      activeTimer = {
+        blockId: null,
+        dayId: null,
+        sectionId: null,
+        remainingSeconds: totalSec,
+        totalSeconds: totalSec,
+        running: false,
+        intervalId: null,
+        announcedSubStepIndices: new Set()
+      };
+      document.title = 'Mi Rutina Diaria — Planificador Interactivo';
+      updateFloatingTimerUI();
+      renderBlockDetailBody();
+      renderBlocksList();
+    }
+
+    function tickActiveTimer() {
+      if (!activeTimer.running || !activeTimer.blockId) return;
+      activeTimer.remainingSeconds = Math.max(0, activeTimer.remainingSeconds - 1);
+
+      const sec = appState.sections.find(s => s.id === activeTimer.sectionId) || getCurrentSection();
+      const blk = (sec?.days?.[activeTimer.dayId] || []).find(b => b.id === activeTimer.blockId);
+
+      if (blk && Array.isArray(blk.subSteps) && blk.subSteps.length > 0) {
+        const allocations = computeSubStepsAllocation(blk.durationMinutes, blk.subSteps);
+        const elapsedSec = activeTimer.totalSeconds - activeTimer.remainingSeconds;
+        let cum = 0;
+        allocations.forEach((alloc, idx) => {
+          cum += alloc.durationSec;
+          if (elapsedSec >= cum && idx < allocations.length - 1 && !activeTimer.announcedSubStepIndices.has(idx)) {
+            activeTimer.announcedSubStepIndices.add(idx);
+            const finishedName = blk.subSteps[idx]?.title || `Paso ${idx + 1}`;
+            const nextName = blk.subSteps[idx + 1]?.title || `Paso ${idx + 2}`;
+            playSoundProfile(blk.notifySound || 'chime');
+            showToast(`Sub-paso completado: ${finishedName}`, `Continúa con: ${nextName}`, 'sky');
+            sendSystemNotification(`Cambio de sub-paso en ${blk.title}`, `Terminó "${finishedName}". Sigue: "${nextName}".`);
+          }
+        });
+      }
+
+      if (activeTimer.remainingSeconds <= 0) {
+        activeTimer.running = false;
+        if (activeTimer.intervalId) {
+          clearInterval(activeTimer.intervalId);
+          activeTimer.intervalId = null;
+        }
+        const title = blk ? blk.title : 'Bloque';
+        playSoundProfile(blk?.notifySound || 'bell');
+        showToast('¡Tiempo del bloque finalizado!', `Terminaste el tiempo de "${title}".`, 'emerald');
+        sendSystemNotification('¡Bloque finalizado!', `Concluyó el temporizador de "${title}".`);
+        document.title = 'Mi Rutina Diaria — Planificador Interactivo';
+      }
+
+      updateFloatingTimerUI();
+      if (currentDetailBlockId === activeTimer.blockId) {
+        const clockEl = document.getElementById('detail-timer-clock');
+        if (clockEl) clockEl.textContent = formatTimerClock(activeTimer.remainingSeconds);
+      }
+      if (activeTimer.remainingSeconds <= 0) {
+        renderBlocksList();
+        if (currentDetailBlockId === activeTimer.blockId) renderBlockDetailBody();
+      }
+    }
+
+    function updateFloatingTimerUI() {
+      const bar = document.getElementById('floating-timer-bar');
+      const titleEl = document.getElementById('floating-timer-title');
+      const subEl = document.getElementById('floating-timer-substep');
+      const clockEl = document.getElementById('floating-timer-clock');
+      const toggleBtn = document.getElementById('floating-timer-toggle-btn');
+
+      if (!bar) return;
+      if (!activeTimer.blockId || activeTimer.remainingSeconds <= 0) {
+        bar.classList.add('hidden');
+        document.title = 'Mi Rutina Diaria — Planificador Interactivo';
+        return;
+      }
+
+      const sec = appState.sections.find(s => s.id === activeTimer.sectionId) || getCurrentSection();
+      const blk = (sec?.days?.[activeTimer.dayId] || []).find(b => b.id === activeTimer.blockId);
+      if (!blk) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      const timeStr = formatTimerClock(activeTimer.remainingSeconds);
+      if (titleEl) titleEl.textContent = blk.title;
+      if (clockEl) clockEl.textContent = timeStr;
+      if (toggleBtn) toggleBtn.textContent = activeTimer.running ? 'Pausar' : 'Reanudar';
+
+      let currentSubLabel = 'Temporizador activo';
+      if (Array.isArray(blk.subSteps) && blk.subSteps.length > 0) {
+        const allocations = computeSubStepsAllocation(blk.durationMinutes, blk.subSteps);
+        const elapsedSec = activeTimer.totalSeconds - activeTimer.remainingSeconds;
+        let cum = 0;
+        for (let i = 0; i < allocations.length; i++) {
+          cum += allocations[i].durationSec;
+          if (elapsedSec < cum) {
+            currentSubLabel = `Paso ${i + 1}/${allocations.length}: ${blk.subSteps[i].title}`;
+            break;
+          }
+        }
+      }
+      if (subEl) subEl.textContent = currentSubLabel;
+
+      if (activeTimer.running) {
+        document.title = `⏱ ${timeStr} • ${blk.title}`;
+      } else {
+        document.title = `⏸ ${timeStr} • ${blk.title}`;
+      }
+    }
+
+    function toggleActiveFloatingTimer() {
+      if (!activeTimer.blockId) return;
+      toggleBlockTimer(activeTimer.blockId);
+    }
+
+    function cancelActiveFloatingTimer() {
+      if (!activeTimer.blockId) return;
+      const targetId = activeTimer.blockId;
+      resetBlockTimer(targetId);
+      showToast('Temporizador cancelado', 'El reloj del bloque se detuvo y volvió a cero.', 'amber');
+    }
+
+    function openActiveFloatingTimerDetail() {
+      if (!activeTimer.blockId) return;
+      if (activeTimer.sectionId) appState.selectedSectionId = activeTimer.sectionId;
+      if (activeTimer.dayId) appState.selectedDay = activeTimer.dayId;
+      renderAgenda();
+      openBlockDetailModal(activeTimer.blockId);
+    }
+
+    // =====================================================================
+    // EDITOR DE BLOQUES (CREAR Y EDITAR)
+    // =====================================================================
+    function openNewBlockModal() {
+      editingBlockId = null;
+      editorSelectedColor = 'sky';
+      editorSubStepsDraft = [];
+      const titleHeader = document.getElementById('block-editor-title');
+      const titleInput = document.getElementById('edit-block-title');
+      const startInput = document.getElementById('edit-block-start');
+      const endInput = document.getElementById('edit-block-end');
+      const minsInput = document.getElementById('edit-block-mins');
+      const notifyCheck = document.getElementById('edit-block-notify-enabled');
+      const notifyMode = document.getElementById('edit-block-notify-mode');
+      const notifyOffset = document.getElementById('edit-block-notify-offset');
+      const notifySound = document.getElementById('edit-block-notify-sound');
+      const allDaysCheck = document.getElementById('edit-block-all-days');
+      const delBtn = document.getElementById('btn-delete-block');
+
+      if (titleHeader) titleHeader.textContent = 'Nuevo Bloque de Actividad';
+      if (titleInput) titleInput.value = '';
+      if (startInput) startInput.value = '09:00';
+      if (endInput) endInput.value = '09:30';
+      if (minsInput) minsInput.value = '30';
+      if (notifyCheck) notifyCheck.checked = true;
+      if (notifyMode) notifyMode.value = 'notification';
+      if (notifyOffset) notifyOffset.value = '0';
+      if (notifySound) notifySound.value = 'chime';
+      if (allDaysCheck) allDaysCheck.checked = false;
+      if (delBtn) delBtn.classList.add('hidden');
+
+      renderEditorColors();
+      renderEditorSubSteps();
+      const modal = document.getElementById('block-editor-modal');
+      if (modal) modal.classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function openEditBlockModal(blockId) {
+      const blocks = getBlocksForDay(appState.selectedDay);
+      const blk = blocks.find(b => b.id === blockId);
+      if (!blk) return;
+
+      editingBlockId = blk.id;
+      editorSelectedColor = blk.color || 'sky';
+      editorSubStepsDraft = Array.isArray(blk.subSteps)
+        ? blk.subSteps.map(s => ({ ...s }))
+        : [];
+
+      const titleHeader = document.getElementById('block-editor-title');
+      const titleInput = document.getElementById('edit-block-title');
+      const startInput = document.getElementById('edit-block-start');
+      const endInput = document.getElementById('edit-block-end');
+      const minsInput = document.getElementById('edit-block-mins');
+      const notifyCheck = document.getElementById('edit-block-notify-enabled');
+      const notifyMode = document.getElementById('edit-block-notify-mode');
+      const notifyOffset = document.getElementById('edit-block-notify-offset');
+      const notifySound = document.getElementById('edit-block-notify-sound');
+      const allDaysCheck = document.getElementById('edit-block-all-days');
+      const delBtn = document.getElementById('btn-delete-block');
+
+      if (titleHeader) titleHeader.textContent = 'Editar Bloque de Actividad';
+      if (titleInput) titleInput.value = blk.title || '';
+      if (startInput) startInput.value = blk.startTime || '09:00';
+      if (endInput) endInput.value = blk.endTime || '09:30';
+      if (minsInput) minsInput.value = blk.durationMinutes || 30;
+      if (notifyCheck) notifyCheck.checked = blk.notifyEnabled !== false;
+      if (notifyMode) notifyMode.value = blk.notifyMode || 'notification';
+      if (notifyOffset) notifyOffset.value = String(blk.notifyOffset ?? 0);
+      if (notifySound) notifySound.value = blk.notifySound || 'chime';
+      if (allDaysCheck) allDaysCheck.checked = false;
+      if (delBtn) delBtn.classList.remove('hidden');
+
+      renderEditorColors();
+      renderEditorSubSteps();
+      const modal = document.getElementById('block-editor-modal');
+      if (modal) modal.classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function closeBlockEditorModal() {
+      const modal = document.getElementById('block-editor-modal');
+      if (modal) modal.classList.add('hidden');
+      editingBlockId = null;
+    }
+
+    function recalcEditorDuration() {
+      const startVal = document.getElementById('edit-block-start')?.value;
+      const endVal = document.getElementById('edit-block-end')?.value;
+      const minsInput = document.getElementById('edit-block-mins');
+      if (!startVal || !endVal || !minsInput) return;
+
+      const [sh, sm] = startVal.split(':').map(Number);
+      const [eh, em] = endVal.split(':').map(Number);
+      let diff = (eh * 60 + em) - (sh * 60 + sm);
+      if (diff <= 0) diff += 24 * 60;
+      if (diff > 0 && diff <= 720) {
+        minsInput.value = String(diff);
+        renderEditorSubSteps();
+      }
+    }
+
+    function renderEditorColors() {
+      const container = document.getElementById('edit-block-colors');
+      if (!container) return;
+      container.innerHTML = Object.entries(COLOR_PALETTE).map(([key, cfg]) => {
+        const selected = key === editorSelectedColor;
+        return `
+          <button type="button" onclick="selectEditorColor('${key}')" class="flex items-center gap-2 px-2.5 py-2 rounded-xl border text-left transition cursor-pointer ${
+            selected
+              ? `${cfg.bg} border-cocoa-700 ring-2`
+              : 'bg-cream-50 border-cream-300'
+          }">
+            <span class="w-3.5 h-3.5 rounded-full ${cfg.dot} shrink-0"></span>
+            <span class="text-[11px] font-extrabold text-cocoa-800 truncate">${escapeHtml(cfg.name)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectEditorColor(key) {
+      editorSelectedColor = key;
+      renderEditorColors();
+    }
+
+    function addEditorSubStepRow() {
+      editorSubStepsDraft.push({
+        id: 'stp-' + Math.random().toString(36).slice(2, 9),
+        title: '',
+        completed: false,
+        customMinutes: null
+      });
+      renderEditorSubSteps();
+    }
+
+    function removeEditorSubStepRow(idx) {
+      editorSubStepsDraft.splice(idx, 1);
+      renderEditorSubSteps();
+    }
+
+    function updateEditorSubStepMinutes(idx, rawValue) {
+      if (!editorSubStepsDraft[idx]) return;
+      const trimmed = String(rawValue ?? '').trim();
+      const minsInput = document.getElementById('edit-block-mins');
+      const currentTotalMins = Math.max(1, parseInt(minsInput?.value || '30', 10) || 30);
+
+      const prevAllocations = computeSubStepsAllocation(currentTotalMins, editorSubStepsDraft);
+      editorSubStepsDraft.forEach((step, i) => {
+        if (i !== idx && !(Number.isFinite(Number(step.customMinutes)) && Number(step.customMinutes) > 0)) {
+          step.customMinutes = prevAllocations[i]?.inputMinutesValue || 1;
+        }
+      });
+
+      if (trimmed === '') {
+        editorSubStepsDraft[idx].customMinutes = 1;
+      } else {
+        const num = parseFloat(trimmed);
+        editorSubStepsDraft[idx].customMinutes = (Number.isFinite(num) && num > 0) ? num : 1;
+      }
+
+      const summedMins = Math.max(
+        1,
+        Math.round(
+          editorSubStepsDraft.reduce((acc, s) => acc + (Number(s.customMinutes) || 0), 0)
+        )
+      );
+
+      if (minsInput) {
+        minsInput.value = String(summedMins);
+      }
+
+      const startVal = document.getElementById('edit-block-start')?.value;
+      const endInput = document.getElementById('edit-block-end');
+      if (startVal && endInput) {
+        const [sh, sm] = startVal.split(':').map(Number);
+        if (Number.isFinite(sh) && Number.isFinite(sm)) {
+          const endTotalMins = (sh * 60 + sm + summedMins) % (24 * 60);
+          const eh = Math.floor(endTotalMins / 60);
+          const em = endTotalMins % 60;
+          endInput.value = `${String(eh).padStart(2, '0')}:${String(em).padStart(2, '0')}`;
+        }
+      }
+
+      renderEditorSubSteps();
+    }
+
+    function resetEditorSubStepsToSuggested() {
+      editorSubStepsDraft.forEach(s => { s.customMinutes = null; });
+      renderEditorSubSteps();
+    }
+
+    function renderEditorSubSteps() {
+      const container = document.getElementById('edit-substeps-list');
+      const splitBadge = document.getElementById('edit-substeps-split-badge');
+      const totalMins = parseInt(document.getElementById('edit-block-mins')?.value || '30', 10) || 30;
+      if (!container) return;
+
+      if (editorSubStepsDraft.length === 0) {
+        if (splitBadge) splitBadge.textContent = `Total del bloque: ${totalMins} min`;
+        container.innerHTML = `<p class="text-xs text-cocoa-400 text-center py-2">Sin sub-pasos. Pulsa "Añadir paso" si deseas dividir esta actividad.</p>`;
+        return;
+      }
+
+      const allocations = computeSubStepsAllocation(totalMins, editorSubStepsDraft);
+      const hasManual = allocations.some(a => a.isManual);
+      if (splitBadge) {
+        splitBadge.textContent = hasManual
+          ? `Tiempo personalizado (Total bloque: ${totalMins} min)`
+          : `${totalMins} min repartidos sugeridos entre ${editorSubStepsDraft.length} ${editorSubStepsDraft.length === 1 ? 'paso' : 'pasos'}`;
+      }
+
+      container.innerHTML = editorSubStepsDraft.map((step, idx) => {
+        const alloc = allocations[idx];
+        return `
+          <div class="flex items-center gap-2">
+            <input
+              type="text"
+              value="${escapeHtml(step.title)}"
+              oninput="editorSubStepsDraft[${idx}].title = this.value"
+              placeholder="Paso ${idx + 1}..."
+              class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-cream-50 border border-cream-300 text-xs font-bold text-cocoa-800"
+            />
+            <div class="flex items-center gap-1 px-2 py-1 rounded-xl border shrink-0 ${
+              alloc?.isManual
+                ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                : 'bg-amber-50 border-amber-200 text-amber-900'
+            }" title="Minutos sugeridos (puedes editarlo)">
+              <input
+                type="number"
+                step="any"
+                min="0.1"
+                max="720"
+                value="${escapeHtml(alloc?.inputMinutesValue ?? '')}"
+                onchange="updateEditorSubStepMinutes(${idx}, this.value)"
+                class="w-14 bg-white/90 border border-cream-300 rounded-lg px-1.5 py-0.5 text-xs font-extrabold text-cocoa-800 text-center"
+              />
+              <span class="text-[10px] font-extrabold">min</span>
+            </div>
+            <button type="button" onclick="removeEditorSubStepRow(${idx})" class="p-2 rounded-xl bg-rose-50 text-rose-700 cursor-pointer shrink-0" style="border:none;">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `;
+      }).join('') + (hasManual ? `
+        <div class="pt-1 text-right">
+          <button type="button" onclick="resetEditorSubStepsToSuggested()" class="text-[11px] font-bold text-amber-700 underline cursor-pointer" style="background:transparent;border:none;">
+            Restablecer reparto sugerido automático
+          </button>
+        </div>
+      ` : '');
+
+      safeCreateIcons();
+    }
+
+    function saveBlockEditorForm(e) {
+      if (e) e.preventDefault();
+      const title = document.getElementById('edit-block-title')?.value.trim();
+      const startTime = document.getElementById('edit-block-start')?.value || '09:00';
+      const endTime = document.getElementById('edit-block-end')?.value || '09:30';
+      const durationMinutes = Math.max(1, parseInt(document.getElementById('edit-block-mins')?.value || '30', 10) || 30);
+      const notifyEnabled = !!document.getElementById('edit-block-notify-enabled')?.checked;
+      const notifyMode = document.getElementById('edit-block-notify-mode')?.value || 'notification';
+      const notifyOffset = parseInt(document.getElementById('edit-block-notify-offset')?.value || '0', 10) || 0;
+      const notifySound = document.getElementById('edit-block-notify-sound')?.value || 'chime';
+      const applyToAllDays = !!document.getElementById('edit-block-all-days')?.checked;
+
+      if (!title) return;
+
+      const buildCleanSubSteps = (preserveIds = false) => editorSubStepsDraft
+        .map(s => ({
+          id: (preserveIds && s.id) ? s.id : ('stp-' + Math.random().toString(36).slice(2, 9)),
+          title: (s.title || '').trim(),
+          completed: preserveIds ? !!s.completed : false,
+          customMinutes: (Number.isFinite(Number(s.customMinutes)) && Number(s.customMinutes) > 0) ? Number(s.customMinutes) : null
+        }))
+        .filter(s => s.title.length > 0);
+
+      const blocks = getBlocksForDay(appState.selectedDay);
+
+      if (editingBlockId) {
+        const idx = blocks.findIndex(b => b.id === editingBlockId);
+        if (idx !== -1) {
+          blocks[idx] = {
+            ...blocks[idx],
+            title,
+            startTime,
+            endTime,
+            durationMinutes,
+            color: editorSelectedColor,
+            notifyEnabled,
+            notifyMode,
+            notifyOffset,
+            notifySound,
+            subSteps: buildCleanSubSteps(true)
+          };
+        }
+        if (applyToAllDays) {
+          DAYS.forEach(d => {
+            if (d.id === appState.selectedDay) return;
+            const dayBlocks = getBlocksForDay(d.id);
+            dayBlocks.push({
+              id: 'blk-' + Math.random().toString(36).slice(2, 9),
+              title,
+              startTime,
+              endTime,
+              durationMinutes,
+              color: editorSelectedColor,
+              completed: false,
+              notifyEnabled,
+              notifyMode,
+              notifyOffset,
+              notifySound,
+              subSteps: buildCleanSubSteps(false)
+            });
+          });
+          showToast('Bloque actualizado y replicado', `"${title}" se aplicó a toda la semana.`, 'emerald');
+        } else {
+          showToast('Bloque actualizado', `"${title}" se guardó correctamente.`, 'emerald');
+        }
+      } else {
+        const targetDays = applyToAllDays ? DAYS.map(d => d.id) : [appState.selectedDay];
+        targetDays.forEach(dayId => {
+          const dayBlocks = getBlocksForDay(dayId);
+          dayBlocks.push({
+            id: 'blk-' + Math.random().toString(36).slice(2, 9),
+            title,
+            startTime,
+            endTime,
+            durationMinutes,
+            color: editorSelectedColor,
+            completed: false,
+            notifyEnabled,
+            notifyMode,
+            notifyOffset,
+            notifySound,
+            subSteps: buildCleanSubSteps(false)
+          });
+        });
+        if (applyToAllDays) {
+          showToast('Bloque creado en toda la semana', `"${title}" se añadió de Lunes a Domingo.`, 'emerald');
+        } else {
+          showToast('Bloque creado', `"${title}" añadido a tu día.`, 'emerald');
+        }
+      }
+
+      saveState();
+      closeBlockEditorModal();
+      renderAgenda();
+    }
+
+    function deleteCurrentEditingBlock() {
+      if (!editingBlockId) return;
+      const blocks = getBlocksForDay(appState.selectedDay);
+      const idx = blocks.findIndex(b => b.id === editingBlockId);
+      if (idx !== -1) {
+        const removed = blocks.splice(idx, 1)[0];
+        saveState();
+        showToast('Bloque eliminado', `"${removed.title}" fue eliminado.`, 'rose');
+      }
+      closeBlockEditorModal();
+      renderAgenda();
+    }
+
+    // =====================================================================
+    // GESTIÓN DE RUTINAS / SECCIONES (NUEVA, EDITAR, ELIMINAR)
+    // =====================================================================
+    function openSectionModal(mode = 'create') {
+      sectionModalMode = mode;
+      const modal = document.getElementById('section-modal');
+      const titleEl = document.getElementById('section-modal-title');
+      const inputEl = document.getElementById('section-name-input');
+      const tplWrap = document.getElementById('section-template-wrapper');
+      const delBtn = document.getElementById('btn-delete-section');
+
+      if (mode === 'edit') {
+        const sec = getCurrentSection();
+        if (titleEl) titleEl.textContent = 'Gestionar Rutina Actual';
+        if (inputEl) inputEl.value = sec ? sec.name : '';
+        if (tplWrap) tplWrap.classList.add('hidden');
+        if (delBtn) {
+          if (appState.sections.length > 1) delBtn.classList.remove('hidden');
+          else delBtn.classList.add('hidden');
+        }
+      } else {
+        if (titleEl) titleEl.textContent = 'Crear Nueva Rutina';
+        if (inputEl) inputEl.value = '';
+        if (tplWrap) tplWrap.classList.remove('hidden');
+        if (delBtn) delBtn.classList.add('hidden');
+        updateSectionTemplatePreview();
+      }
+
+      if (modal) modal.classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function closeSectionModal() {
+      const modal = document.getElementById('section-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function updateSectionTemplatePreview() {
+      const sel = document.getElementById('section-template-select');
+      const prev = document.getElementById('section-template-preview');
+      if (!sel || !prev) return;
+      if (sel.value === 'empty') {
+        prev.textContent = 'Crea una semana completamente en blanco (0 bloques) para organizarla a tu manera.';
+      } else if (sel.value === 'copy') {
+        const cur = getCurrentSection();
+        const total = cur ? Object.values(cur.days).reduce((acc, arr) => acc + arr.length, 0) : 0;
+        prev.textContent = `Duplica los ${total} bloques de "${cur?.name || 'tu rutina actual'}" de forma independiente.`;
+      } else {
+        prev.textContent = 'Carga una semana sugerida equilibrada (Lunes a Domingo) con ritual matutino, enfoque, estudio y descanso.';
+      }
+    }
+
+    function cloneDaysWithNewIds(sourceDays) {
+      const out = createEmptyDays();
+      DAYS.forEach(d => {
+        const arr = Array.isArray(sourceDays?.[d.id]) ? sourceDays[d.id] : [];
+        out[d.id] = arr.map(b => ({
+          ...b,
+          id: 'blk-' + Math.random().toString(36).slice(2, 9),
+          completed: false,
+          subSteps: Array.isArray(b.subSteps)
+            ? b.subSteps.map(s => ({
+                ...s,
+                id: 'stp-' + Math.random().toString(36).slice(2, 9),
+                completed: false
+              }))
+            : []
+        }));
+      });
+      return out;
+    }
+
+    function saveSectionForm(e) {
+      if (e) e.preventDefault();
+      const name = document.getElementById('section-name-input')?.value.trim();
+      if (!name) return;
+
+      if (sectionModalMode === 'edit') {
+        const sec = getCurrentSection();
+        if (sec) sec.name = name;
+        saveState();
+        closeSectionModal();
+        renderAgenda();
+        showToast('Rutina renombrada', `Ahora se llama "${name}".`, 'emerald');
+        return;
+      }
+
+      const tpl = document.getElementById('section-template-select')?.value || 'empty';
+      let days = createEmptyDays();
+      if (tpl === 'copy') {
+        days = cloneDaysWithNewIds(getCurrentSection()?.days);
+      } else if (tpl === 'default') {
+        days = createSuggestedRoutineDays();
+      }
+
+      const newSec = {
+        id: 'sec-' + Math.random().toString(36).slice(2, 9),
+        name,
+        days
+      };
+      appState.sections.push(newSec);
+      appState.selectedSectionId = newSec.id;
+      saveState();
+      closeSectionModal();
+      renderAgenda();
+      showToast('Nueva rutina creada', `"${name}" lista para usar.`, 'emerald');
+    }
+
+    function deleteCurrentSection() {
+      if (appState.sections.length <= 1) return;
+      const idx = appState.sections.findIndex(s => s.id === appState.selectedSectionId);
+      if (idx === -1) return;
+      const removed = appState.sections.splice(idx, 1)[0];
+      appState.selectedSectionId = appState.sections[0].id;
+      saveState();
+      closeSectionModal();
+      renderAgenda();
+      showToast('Rutina eliminada', `"${removed.name}" fue eliminada.`, 'rose');
+    }
+
+    // =====================================================================
+    // EXPORTAR / IMPORTAR RUTINAS ENTRE DISPOSITIVOS
+    // =====================================================================
+    function encodeRoutineCode(sectionObj) {
+      const payload = {
+        v: 2,
+        n: sectionObj.name,
+        d: DAYS.map(day => (sectionObj.days[day.id] || []).map(b => [
+          b.title,
+          b.startTime,
+          b.endTime,
+          b.durationMinutes,
+          b.color,
+          b.notifyEnabled ? 1 : 0,
+          b.notifyMode === 'alarm' ? 1 : 0,
+          b.notifyOffset || 0,
+          b.notifySound || 'chime',
+          (b.subSteps || []).map(s => [s.title, s.customMinutes || 0])
+        ]))
+      };
+      const json = JSON.stringify(payload);
+      const b64 = btoa(unescape(encodeURIComponent(json)))
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '');
+      return 'RT2:' + b64;
+    }
+
+    function decodeRoutineCode(rawCode) {
+      const trimmed = String(rawCode || '').trim();
+      if (!trimmed) throw new Error('Código vacío');
+
+      let parsed = null;
+      if (trimmed.startsWith('RT2:')) {
+        let b64 = trimmed.slice(4).replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4 !== 0) b64 += '=';
+        const json = decodeURIComponent(escape(atob(b64)));
+        parsed = JSON.parse(json);
+      } else {
+        parsed = JSON.parse(trimmed);
+      }
+
+      if (parsed && parsed.v === 2 && Array.isArray(parsed.d)) {
+        const days = createEmptyDays();
+        DAYS.forEach((day, dIdx) => {
+          const arr = Array.isArray(parsed.d[dIdx]) ? parsed.d[dIdx] : [];
+          days[day.id] = arr.map(item => ({
+            id: 'blk-' + Math.random().toString(36).slice(2, 9),
+            title: String(item[0] || 'Actividad'),
+            startTime: String(item[1] || '09:00'),
+            endTime: String(item[2] || '09:30'),
+            durationMinutes: Number(item[3]) || 30,
+            color: COLOR_PALETTE[item[4]] ? item[4] : 'sky',
+            completed: false,
+            notifyEnabled: !!item[5],
+            notifyMode: item[6] ? 'alarm' : 'notification',
+            notifyOffset: Number(item[7]) || 0,
+            notifySound: item[8] || 'chime',
+            subSteps: Array.isArray(item[9])
+              ? item[9].map(st => ({
+                  id: 'stp-' + Math.random().toString(36).slice(2, 9),
+                  title: String(st[0] || ''),
+                  completed: false,
+                  customMinutes: Number(st[1]) > 0 ? Number(st[1]) : null
+                }))
+              : []
+          }));
+        });
+        return {
+          id: 'sec-' + Math.random().toString(36).slice(2, 9),
+          name: String(parsed.n || 'Rutina Importada'),
+          days
+        };
+      }
+
+      if (parsed && parsed.days) {
+        return {
+          id: 'sec-' + Math.random().toString(36).slice(2, 9),
+          name: String(parsed.name || 'Rutina Importada'),
+          days: cloneDaysWithNewIds(parsed.days)
+        };
+      }
+
+      throw new Error('Formato no válido');
+    }
+
+    function openTransferModal() {
+      const modal = document.getElementById('transfer-modal');
+      const sec = getCurrentSection();
+      const badge = document.getElementById('export-routine-name-badge');
+      const exportArea = document.getElementById('export-routine-code');
+      const importArea = document.getElementById('import-routine-code');
+
+      if (badge && sec) badge.textContent = sec.name;
+      if (exportArea && sec) exportArea.value = encodeRoutineCode(sec);
+      if (importArea) importArea.value = '';
+      if (modal) modal.classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function closeTransferModal() {
+      const modal = document.getElementById('transfer-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function copyExportRoutineCode() {
+      const area = document.getElementById('export-routine-code');
+      if (!area) return;
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+      try {
+        document.execCommand('copy');
+        showToast('Código copiado', 'Pégalo en tu otro dispositivo para importar esta rutina.', 'emerald');
+      } catch (e) {
+        showToast('Selecciona y copia el texto', 'No se pudo copiar automáticamente.', 'amber');
+      }
+    }
+
+    function downloadCurrentRoutineFile() {
+      const sec = getCurrentSection();
+      if (!sec) return;
+      const blob = new Blob([JSON.stringify(sec, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = sec.name.toLowerCase().replace(/[^a-z0-9]+/gi, '-') || 'rutina';
+      a.href = url;
+      a.download = `${safeName}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Archivo descargado', `Se guardó "${safeName}.json".`, 'sky');
+    }
+
+    function importRoutineFromCode() {
+      const raw = document.getElementById('import-routine-code')?.value;
+      try {
+        const importedSection = decodeRoutineCode(raw);
+        appState.sections.push(importedSection);
+        appState.selectedSectionId = importedSection.id;
+        saveState();
+        closeTransferModal();
+        renderAgenda();
+        showToast('Rutina importada', `Se añadió "${importedSection.name}".`, 'emerald');
+      } catch (e) {
+        showToast('Código inválido', 'Verifica que hayas pegado el código o JSON completo.', 'rose');
+      }
+    }
+
+    function handleImportRoutineFile(e) {
+      const file = e.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const importedSection = decodeRoutineCode(reader.result);
+          appState.sections.push(importedSection);
+          appState.selectedSectionId = importedSection.id;
+          saveState();
+          closeTransferModal();
+          renderAgenda();
+          showToast('Archivo importado', `Se añadió "${importedSection.name}".`, 'emerald');
+        } catch (err) {
+          showToast('Archivo inválido', 'El archivo no corresponde a una rutina válida.', 'rose');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =====================================================================
+    // REINICIAR CHECKMARKS DEL DÍA
+    // =====================================================================
+    function openResetConfirmModal() {
+      const modal = document.getElementById('reset-confirm-modal');
+      if (modal) modal.classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function closeResetConfirmModal() {
+      const modal = document.getElementById('reset-confirm-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function confirmResetDay() {
+      const blocks = getBlocksForDay(appState.selectedDay);
+      blocks.forEach(b => {
+        b.completed = false;
+        if (Array.isArray(b.subSteps)) {
+          b.subSteps.forEach(s => { s.completed = false; });
+        }
+      });
+      saveState();
+      closeResetConfirmModal();
+      renderAgenda();
+      showToast('Día reiniciado', 'Todos los checkmarks del día volvieron a cero.', 'amber');
+    }
+
+    // =====================================================================
+    // NOTIFICACIONES, CENTRO DE AVISOS, SIMULACRO Y ALARMA DESLIZANTE
+    // =====================================================================
+    function updateNotificationHeaderButton() {
+      const btn = document.getElementById('header-perm-btn');
+      const iconWrap = document.getElementById('header-perm-icon-wrap');
+      const textEl = document.getElementById('header-perm-text');
+      if (!btn || !textEl) return;
+
+      if (appState.notificationsEnabled) {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer';
+        textEl.textContent = 'Notis Activas';
+        if (iconWrap) iconWrap.innerHTML = '<i data-lucide="bell-ring" class="w-4 h-4 text-emerald-700"></i>';
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-xs sm:text-sm font-bold transition shadow-sm cursor-pointer';
+        textEl.textContent = 'Notis Pausadas';
+        if (iconWrap) iconWrap.innerHTML = '<i data-lucide="bell-off" class="w-4 h-4 text-amber-700"></i>';
+      }
+      safeCreateIcons();
+    }
+
+    function toggleNotificationPermissionState() {
+      appState.notificationsEnabled = !appState.notificationsEnabled;
+      saveState();
+      updateNotificationHeaderButton();
+
+      if (appState.notificationsEnabled) {
+        if ('Notification' in window && Notification.permission === 'default') {
+          Notification.requestPermission().catch(() => {});
+        }
+        showToast('Notificaciones activadas', 'Recibirás avisos y alarmas programadas.', 'emerald');
+      } else {
+        showToast('Notificaciones pausadas', 'Se silenciaron los avisos automáticos.', 'amber');
+      }
+    }
+
+    function sendSystemNotification(title, body) {
+      if (!appState.notificationsEnabled) return;
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body });
+        } catch (e) {}
+      }
+    }
+
+    function updateActiveAlertsBadge() {
+      const badge = document.getElementById('active-alerts-badge');
+      if (!badge) return;
+      const now = new Date();
+      const todayId = getTodayDayId();
+      const blocks = getBlocksForDay(appState.selectedDay);
+
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const isEndOfDay = nowMins >= 23 * 60 + 59;
+
+      if (appState.selectedDay === todayId && isEndOfDay) {
+        badge.textContent = '0';
+        badge.classList.add('opacity-50');
+        return;
+      }
+
+      const activePending = blocks.filter(b => {
+        if (b.completed) return false;
+        if (appState.selectedDay === todayId && b.endTime) {
+          const [eh, em] = b.endTime.split(':').map(Number);
+          if (Number.isFinite(eh) && Number.isFinite(em)) {
+            const endMins = eh * 60 + em;
+            if (nowMins >= endMins) return false;
+          }
+        }
+        return true;
+      }).length;
+
+      badge.textContent = String(activePending);
+      if (activePending === 0) {
+        badge.classList.add('opacity-50');
+      } else {
+        badge.classList.remove('opacity-50');
+      }
+    }
+
+    function openNotificationsModal() {
+      const modal = document.getElementById('notifications-modal');
+      const dayLabel = document.getElementById('notif-modal-day-label');
+      const listEl = document.getElementById('notif-modal-list');
+
+      const dayObj = DAYS.find(d => d.id === appState.selectedDay) || DAYS[0];
+      if (dayLabel) dayLabel.textContent = dayObj.label;
+
+      const blocks = getBlocksForDay(appState.selectedDay);
+      const completed = blocks.filter(b => b.completed);
+      const incomplete = blocks.filter(b => !b.completed);
+
+      if (listEl) {
+        if (blocks.length === 0) {
+          listEl.innerHTML = `<p class="text-xs text-cocoa-500 bg-white rounded-2xl border border-cream-300 p-4 text-center">No hay actividades registradas en ${escapeHtml(dayObj.label)}.</p>`;
+        } else {
+          const incompleteHtml = `
+            <div class="bg-white rounded-2xl border border-amber-300 p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-amber-900">Actividades Incompletas / Pendientes</span>
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">${incomplete.length}</span>
+              </div>
+              ${incomplete.length > 0 ? incomplete.map(b => `
+                <div class="flex items-center justify-between gap-2 text-xs bg-amber-50/80 rounded-xl px-3 py-2 border border-amber-200">
+                  <span class="font-bold text-cocoa-800 truncate">${escapeHtml(b.title)}</span>
+                  <span class="text-[11px] font-extrabold text-amber-800 shrink-0">${escapeHtml(b.startTime)} – ${escapeHtml(b.endTime)}</span>
+                </div>
+              `).join('') : `<p class="text-xs text-cocoa-500">¡Todas las actividades del día están completas!</p>`}
+            </div>
+          `;
+
+          const completedHtml = `
+            <div class="bg-white rounded-2xl border border-emerald-300 p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-emerald-900">Actividades Completadas</span>
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">${completed.length}</span>
+              </div>
+              ${completed.length > 0 ? completed.map(b => `
+                <div class="flex items-center justify-between gap-2 text-xs bg-emerald-50/80 rounded-xl px-3 py-2 border border-emerald-200">
+                  <span class="font-bold text-emerald-950 truncate line-through">${escapeHtml(b.title)}</span>
+                  <span class="text-[11px] font-extrabold text-emerald-800 shrink-0">Completada</span>
+                </div>
+              `).join('') : `<p class="text-xs text-cocoa-500">Aún no has marcado actividades como completadas hoy.</p>`}
+            </div>
+          `;
+
+          listEl.innerHTML = incompleteHtml + completedHtml;
+        }
+      }
+
+      if (modal) modal.classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function closeNotificationsModal() {
+      const modal = document.getElementById('notifications-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function runSimulatedNotification(mode = 'notification') {
+      const sound = document.getElementById('sim-sound-select')?.value || 'chime';
+      const blocks = getBlocksForDay(appState.selectedDay);
+      const completedCount = blocks.filter(b => b.completed).length;
+      const incompleteCount = blocks.filter(b => !b.completed).length;
+      const nextBlk = blocks.find(b => !b.completed) || blocks[0];
+
+      if (mode === 'alarm') {
+        closeNotificationsModal();
+        openSlideAlarmModal({
+          id: nextBlk?.id || null,
+          title: nextBlk ? nextBlk.title : 'Simulacro de Alarma',
+          startTime: nextBlk ? nextBlk.startTime : 'Ahora',
+          notifySound: sound
+        });
+      } else {
+        playSoundProfile(sound);
+        const summaryMsg = `${completedCount} completadas · ${incompleteCount} incompletas en este día.`;
+        showAlarmBanner('Simulacro de Aviso de Rutina', summaryMsg, nextBlk?.id || null);
+        sendSystemNotification('Aviso de Mi Rutina Diaria', summaryMsg);
+      }
+    }
+
+    function showAlarmBanner(title, subtitle, blockId = null) {
+      const banner = document.getElementById('alarm-banner');
+      const tEl = document.getElementById('alarm-banner-title');
+      const sEl = document.getElementById('alarm-banner-sub');
+      const openBtn = document.getElementById('alarm-banner-open');
+      if (!banner) return;
+
+      if (tEl) tEl.textContent = title;
+      if (sEl) sEl.textContent = subtitle;
+      if (openBtn) {
+        openBtn.onclick = () => {
+          dismissAlarmBanner();
+          if (blockId) openBlockDetailModal(blockId);
+        };
+      }
+      banner.classList.remove('hidden');
+    }
+
+    function dismissAlarmBanner() {
+      const banner = document.getElementById('alarm-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function openSlideAlarmModal(blockObj) {
+      const modal = document.getElementById('slide-alarm-modal');
+      const titleEl = document.getElementById('slide-alarm-title');
+      const subEl = document.getElementById('slide-alarm-sub');
+      const openBtn = document.getElementById('slide-alarm-open-btn');
+
+      currentAlarmBlockId = blockObj?.id || null;
+      if (titleEl) titleEl.textContent = blockObj?.title || 'Alarma de Rutina';
+      if (subEl) subEl.textContent = `Horario: ${blockObj?.startTime || 'Ahora'} · Desliza para apagar`;
+
+      if (openBtn) {
+        openBtn.onclick = () => {
+          const targetId = currentAlarmBlockId;
+          closeSlideAlarmModal();
+          if (targetId) openBlockDetailModal(targetId);
+        };
+      }
+
+      resetSlideThumbPosition();
+      if (modal) modal.classList.remove('hidden');
+      safeCreateIcons();
+
+      const sound = blockObj?.notifySound || 'bell';
+      playSoundProfile(sound);
+      if (activeAlarmInterval) clearInterval(activeAlarmInterval);
+      activeAlarmInterval = setInterval(() => playSoundProfile(sound), 1500);
+    }
+
+    function closeSlideAlarmModal() {
+      const modal = document.getElementById('slide-alarm-modal');
+      if (modal) modal.classList.add('hidden');
+      if (activeAlarmInterval) {
+        clearInterval(activeAlarmInterval);
+        activeAlarmInterval = null;
+      }
+      currentAlarmBlockId = null;
+      resetSlideThumbPosition();
+    }
+
+    function resetSlideThumbPosition() {
+      const thumb = document.getElementById('slide-thumb');
+      const fill = document.getElementById('slide-fill');
+      if (thumb) thumb.style.transform = 'translateX(0px)';
+      if (fill) fill.style.width = '0px';
+    }
+
+    function initSlideToDismiss() {
+      const track = document.getElementById('slide-track');
+      const thumb = document.getElementById('slide-thumb');
+      const fill = document.getElementById('slide-fill');
+      if (!track || !thumb) return;
+
+      let dragging = false;
+      let startX = 0;
+
+      const getMaxOffset = () => Math.max(10, track.clientWidth - thumb.clientWidth - 12);
+
+      const onStart = (clientX) => {
+        dragging = true;
+        startX = clientX;
+      };
+
+      const onMove = (clientX) => {
+        if (!dragging) return;
+        const max = getMaxOffset();
+        const delta = Math.max(0, Math.min(max, clientX - startX));
+        thumb.style.transform = `translateX(${delta}px)`;
+        if (fill) fill.style.width = `${delta + thumb.clientWidth}px`;
+
+        if (delta >= max * 0.88) {
+          dragging = false;
+          closeSlideAlarmModal();
+          showToast('Alarma apagada', '¡Excelente momento para comenzar!', 'emerald');
+        }
+      };
+
+      const onEnd = () => {
+        if (!dragging) return;
+        dragging = false;
+        resetSlideThumbPosition();
+      };
+
+      thumb.addEventListener('mousedown', e => onStart(e.clientX));
+      window.addEventListener('mousemove', e => onMove(e.clientX));
+      window.addEventListener('mouseup', onEnd);
+
+      thumb.addEventListener('touchstart', e => {
+        if (e.touches[0]) onStart(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener('touchmove', e => {
+        if (dragging && e.touches[0]) onMove(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener('touchend', onEnd);
+    }
+
+    // =====================================================================
+    // MOTOR DE SONIDO RUIDOSO (WEB AUDIO API SIN ARCHIVOS EXTERNOS)
+    // =====================================================================
+    function playSoundProfile(profile = 'chime') {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-12, ctx.currentTime);
+        compressor.ratio.setValueAtTime(12, ctx.currentTime);
+        compressor.connect(ctx.destination);
+
+        const patterns = {
+          chime: [
+            { f: 880, t: 0, d: 0.22, type: 'triangle' },
+            { f: 1174.66, t: 0.18, d: 0.25, type: 'triangle' },
+            { f: 1318.51, t: 0.36, d: 0.35, type: 'triangle' }
+          ],
+          harp: [
+            { f: 523.25, t: 0, d: 0.2, type: 'sine' },
+            { f: 659.25, t: 0.14, d: 0.2, type: 'sine' },
+            { f: 783.99, t: 0.28, d: 0.2, type: 'sine' },
+            { f: 1046.5, t: 0.42, d: 0.35, type: 'triangle' }
+          ],
+          bell: [
+            { f: 987.77, t: 0, d: 0.18, type: 'sawtooth' },
+            { f: 1318.51, t: 0.16, d: 0.18, type: 'sawtooth' },
+            { f: 987.77, t: 0.34, d: 0.18, type: 'sawtooth' },
+            { f: 1318.51, t: 0.50, d: 0.32, type: 'sawtooth' }
+          ],
+          marimba: [
+            { f: 659.25, t: 0, d: 0.18, type: 'square' },
+            { f: 880, t: 0.18, d: 0.18, type: 'square' },
+            { f: 1174.66, t: 0.36, d: 0.3, type: 'square' }
+          ]
+        };
+
+        const notes = patterns[profile] || patterns.chime;
+        notes.forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = n.type;
+          osc.frequency.setValueAtTime(n.f, ctx.currentTime + n.t);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.65, ctx.currentTime + n.t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(compressor);
+          osc.start(ctx.currentTime + n.t);
+          osc.stop(ctx.currentTime + n.t + n.d + 0.03);
+        });
+      } catch (e) {}
+    }
+
+    // =====================================================================
+    // CALENDARIO EN TIEMPO REAL (DÍAS, MESES Y AÑOS)
+    // =====================================================================
+    function openRealCalendarModal() {
+      const now = new Date();
+      calViewYear = now.getFullYear();
+      calViewMonth = now.getMonth();
+
+      const monthSel = document.getElementById('cal-month-select');
+      const yearSel = document.getElementById('cal-year-select');
+      const todayFull = document.getElementById('real-cal-today-full');
+
+      if (todayFull) {
+        todayFull.textContent = now.toLocaleDateString('es-MX', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+
+      if (monthSel && monthSel.options.length === 0) {
+        monthSel.innerHTML = MONTH_NAMES.map((m, idx) => `<option value="${idx}">${m}</option>`).join('');
+      }
+      if (yearSel && yearSel.options.length === 0) {
+        const startY = now.getFullYear() - 5;
+        const endY = now.getFullYear() + 10;
+        let opts = '';
+        for (let y = startY; y <= endY; y++) {
+          opts += `<option value="${y}">${y}</option>`;
+        }
+        yearSel.innerHTML = opts;
+      }
+
+      renderRealCalendar();
+      const modal = document.getElementById('real-calendar-modal');
+      if (modal) modal.classList.remove('hidden');
+      safeCreateIcons();
+    }
+
+    function closeRealCalendarModal() {
+      const modal = document.getElementById('real-calendar-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function changeCalendarMonth(delta) {
+      calViewMonth += delta;
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYear--;
+      } else if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYear++;
+      }
+      renderRealCalendar();
+    }
+
+    function onCalendarSelectChange() {
+      const m = parseInt(document.getElementById('cal-month-select')?.value || '0', 10);
+      const y = parseInt(document.getElementById('cal-year-select')?.value || '2026', 10);
+      calViewMonth = m;
+      calViewYear = y;
+      renderRealCalendar();
+    }
+
+    function jumpCalendarToToday() {
+      const now = new Date();
+      calViewYear = now.getFullYear();
+      calViewMonth = now.getMonth();
+      renderRealCalendar();
+    }
+
+    function selectCalendarDate(year, month, dayNum) {
+      const d = new Date(year, month, dayNum);
+      const map = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+      const dayId = map[d.getDay()] || 'lunes';
+      appState.selectedDay = dayId;
+      saveState();
+      closeRealCalendarModal();
+      renderAgenda();
+      showToast('Día seleccionado', `${dayNum} de ${MONTH_NAMES[month]} (${dayId})`, 'sky');
+    }
+
+    function renderRealCalendar() {
+      const grid = document.getElementById('real-cal-grid');
+      const monthSel = document.getElementById('cal-month-select');
+      const yearSel = document.getElementById('cal-year-select');
+      if (monthSel) monthSel.value = String(calViewMonth);
+      if (yearSel) yearSel.value = String(calViewYear);
+      if (!grid) return;
+
+      const firstDay = new Date(calViewYear, calViewMonth, 1);
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+      const startOffset = (firstDay.getDay() + 6) % 7;
+
+      const today = new Date();
+      const isCurrentMonthYear = today.getFullYear() === calViewYear && today.getMonth() === calViewMonth;
+
+      let cells = '';
+      for (let i = 0; i < startOffset; i++) {
+        cells += `<div class="h-9"></div>`;
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const isToday = isCurrentMonthYear && today.getDate() === day;
+        cells += `
+          <button type="button" onclick="selectCalendarDate(${calViewYear}, ${calViewMonth}, ${day})" style="${isToday ? 'border:none;' : 'background:transparent;border:none;'}" class="h-9 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+            isToday
+              ? 'bg-cocoa-700 text-amber-200 shadow-xs'
+              : 'text-cocoa-800'
+          }">
+            ${day}
+          </button>
+        `;
+      }
+      grid.innerHTML = cells;
+    }
+
+    // =====================================================================
+    // RELOJ EN VIVO Y VERIFICACIÓN DE RECORDATORIOS PROGRAMADOS
+    // =====================================================================
+    function updateClockAndAlerts() {
+      const now = new Date();
+      const clockEl = document.getElementById('header-clock');
+      const calLabelEl = document.getElementById('header-calendar-date-label');
+
+      if (clockEl) {
+        const timeStr = now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+        const dayStr = now.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' });
+        clockEl.textContent = `${dayStr} · ${timeStr}`;
+      }
+      if (calLabelEl) {
+        calLabelEl.textContent = now.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      updateActiveAlertsBadge();
+
+      if (!appState.notificationsEnabled) return;
+
+      const todayId = getTodayDayId();
+      const blocks = getBlocksForDay(todayId);
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+      const dateKey = now.toISOString().slice(0, 10);
+
+      blocks.forEach(blk => {
+        if (!blk.notifyEnabled || blk.completed || !blk.startTime) return;
+        const [sh, sm] = blk.startTime.split(':').map(Number);
+        const targetMins = (sh * 60 + sm) - (Number(blk.notifyOffset) || 0);
+        const alertKey = `${dateKey}_${blk.id}_${targetMins}`;
+
+        if (nowMins === targetMins && !triggeredAlertsSet.has(alertKey)) {
+          triggeredAlertsSet.add(alertKey);
+          if (blk.notifyMode === 'alarm') {
+            openSlideAlarmModal(blk);
+          } else {
+            playSoundProfile(blk.notifySound || 'chime');
+            showAlarmBanner(`¡Es hora de: ${blk.title}!`, `Horario: ${blk.startTime} – ${blk.endTime}`, blk.id);
+            sendSystemNotification(`¡Es hora de: ${blk.title}!`, `Bloque programado de ${blk.startTime} a ${blk.endTime}.`);
+          }
+        }
+      });
+    }
+
+    // =====================================================================
+    // INICIALIZACIÓN SEGURA DE LA APLICACIÓN
+    // =====================================================================
+    function initApp() {
+      initSlideToDismiss();
+      updatePersonalizedLabels();
+
+      if (appState.userName && appState.userName.trim().length > 0) {
+        switchView('cover');
+      } else {
+        switchView('auth');
+      }
+
+      updateClockAndAlerts();
+      setInterval(updateClockAndAlerts, 1000);
+      safeCreateIcons();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
